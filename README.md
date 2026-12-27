@@ -18,8 +18,7 @@ Read these seven concise guides in order—they map directly to the official Ant
 | [04 — Plugins & MCP (Live Connectors)](./guides/04-plugins-and-mcp.md) | [Plugins](https://antigravity.google/docs/plugins/) & [MCP](https://antigravity.google/docs/mcp/) | How Antigravity safely connects to Gmail, Calendar, Drive, and third-party apps via OAuth and Marketplace bundles. |
 | [05 — Automations, Sidecars & Permissions](./guides/05-automations-sidecars-permissions.md) | [Automations (`/automation`)](https://antigravity.google/docs/commands/automation/), [Sidecars](https://antigravity.google/docs/sidecars/) & [Permissions & Unattended Runs](https://antigravity.google/docs/learn/permissions-and-unattended-runs/) | `/schedule` vs. `/automation`, local vs. cloud schedules, and locking in narrow scoped permissions via the test run. |
 | [06 — Hands-On Lab & Blueprints](./guides/06-hands-on-lab-and-blueprints.md) | [Google Codelab: Getting Started](https://codelabs.developers.google.com/getting-started-google-antigravity) & [Google Cloud Guide: Antigravity for Knowledge Workers](https://medium.com/google-cloud/using-google-antigravity-as-a-knowledge-worker-tool-rules-skills-workspace-and-automations-0a75c428120d) | 25–30 minute guided lab + 4 real-world Knowledge Worker blueprints (Morning Brief, Draft-Only Triage, Cross-Source Synthesis, Sheet Diff Previews). |
-| [07 — Models, Thinking Levels & Monitoring New Releases](./guides/07-models-thinking-levels-and-monitoring.md) | [Choose a Model](https://antigravity.google/docs/models/), [Changelog](https://antigravity.google/docs/changelog/) & [Releases JSON](https://antigravity.google/api/releases.json) | Pick the right model and thinking level (`Low`–`Extra`), compare Orchestrator vs. single models, and automate weekly release checks. |
-| [07 — Models, Thinking Levels & Monitoring](./guides/07-models-thinking-levels-and-monitoring.md) | [Choose a Model](https://antigravity.google/docs/models/), [Business Models](https://antigravity.google/docs/business/models/) & [Effort (`/effort`)](https://antigravity.google/docs/cli/commands/effort/) | Pick the right model and thinking level for every job, navigate Personal vs. Workspace Claude access, scope safe `curl` permissions, and build a Weekly Model Monitor automation. |
+| [07 — Models, Thinking Levels & Monitoring New Releases](./guides/07-models-thinking-levels-and-monitoring.md) | [Choose a Model](https://antigravity.google/docs/models/), [Business Models](https://antigravity.google/docs/business/models/), [Effort (`/effort`)](https://antigravity.google/docs/cli/commands/effort/), [Changelog](https://antigravity.google/docs/changelog/) & [Releases JSON](https://antigravity.google/api/releases.json) | Pick the right model and thinking level for every job, compare Orchestrator vs. single models, navigate Personal vs. Workspace Claude access, scope safe `curl` permissions, and build a Weekly Model Monitor automation. |
 
 ---
 
@@ -59,7 +58,7 @@ This entire library compiles into a clean, mobile-friendly, zero-dependency stat
   - Houses the **Flipped-Classroom Instructor Suite** (`course-blueprint.html`, `lab-1.html`, `lab-2.html` with print-friendly PDF styling) kept out of the main student menu, plus **Backend Tools** and a clearly marked *Disabled* stub for future AI / local-LLM integrations.
 
 ### Rebuild or Extend the Site
-1. Drop a new Markdown file into `guides/` (for example, `guides/07-team-workflows.md`).
+1. Drop a new Markdown file into `guides/` (for example, `guides/08-team-workflows.md`).
 2. Rebuild and preview locally:
    ```bash
    python3 build_site.py
@@ -74,3 +73,19 @@ This entire library compiles into a clean, mobile-friendly, zero-dependency stat
 1. **Create your separate ops desk folder:** Make a folder like `command-desk/` or `my-ops/` with `sources/` and `briefs/` subfolders, switch the desktop App to **Knowledge Work** layout (personal accounts: `Settings → General → Interface Layout`), and copy [`starter-kit/GEMINI.md.template`](./starter-kit/GEMINI.md.template) into its root as `GEMINI.md`.
 2. **Run one manual inbox triage & save it as a Skill:** Inside that new ops folder, copy [`starter-kit/skills/inbox-triage/SKILL.md`](./starter-kit/skills/inbox-triage/SKILL.md) into `.agents/skills/inbox-triage/SKILL.md` (or run triage manually once and type `/learn` to capture your exact style).
 3. **Schedule your weekday morning pass:** Run `/automation` inside your ops folder (e.g., *every weekday at 7:30 AM in your local timezone*), **say yes to the guided test run** so scoped permissions are recorded, inspect the paused job in **Automations**, and toggle it on. *(Next up: add `meeting-prep`!)*
+
+---
+
+## License & Credits
+
+Except for the third-party material described below, this project is licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). You can copy, change, teach from, and share it, including commercially, as long as you give credit, link to the license, and say what you changed. The full terms are in [LICENSE](./LICENSE).
+
+Suggested credit: "Antigravity Crash Course by [jschenzel](https://github.com/jschenzel/antigravity-crash-course), CC BY 4.0."
+
+**Third-party material**
+
+- Guide 06 adapts Google's codelab [Getting Started with Google Antigravity](https://codelabs.developers.google.com/getting-started-google-antigravity), which is licensed under CC BY 4.0 (code samples under Apache 2.0). It was rewritten as a shorter lab for non-technical learners.
+- Guide 06 also adapts ideas from John O'Donnell's article [Using Google Antigravity as a Knowledge Worker Tool](https://medium.com/google-cloud/using-google-antigravity-as-a-knowledge-worker-tool-rules-skills-workspace-and-automations-0a75c428120d). Any material from that article stays under its author's terms and is not covered by this license.
+- Google's documentation and other linked resources have their own terms.
+
+This is an independent project. It is not affiliated with, sponsored by, or endorsed by Google. Product names belong to their owners.

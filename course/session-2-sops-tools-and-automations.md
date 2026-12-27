@@ -129,4 +129,4 @@ Celebrate what every participant leaves with today:
 - [ ] A tested weekday Morning Brief `/automation` with scoped permissions
 - [ ] Confidence knowing what **not** to automate (keep humans clicking Send!)
 
-**Suggested Take-Home Links:** Share `guides/01-mental-models.md` through `guides/06-hands-on-lab-and-blueprints.md` for self-paced review.
+**Suggested Take-Home Links:** Share `guides/01-mental-models.md` through `guides/07-models-thinking-levels-and-monitoring.md` for self-paced review.
