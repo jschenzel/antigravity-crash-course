@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 — Models, Thinking Levels &amp; Monitoring New Releases — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html" class="active">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> <span>/</span>
+  <a href="./index.html">Plain-English Guides</a> <span>/</span>
+  <span>Guide 07</span>
+</div>
+
+<div class="article-layout">
+  <div class="article-main">
+    <article class="article-card">
+      <div class="card-meta">
+        <span class="step-num">Guide 07</span>
+        <span class="pill">~10 min read</span>
+      </div>
+      <h1 id="07-models-thinking-levels-monitoring-new-releases">07 — Models, Thinking Levels &amp; Monitoring New Releases</h1>
+<p><strong>Official sources:</strong> <a href="https://antigravity.google/docs/models/" target="_blank" rel="noopener">Choose a model <span class="ext-arrow" aria-hidden="true">↗</span></a> · <a href="https://antigravity.google/docs/business/models/" target="_blank" rel="noopener">Business &amp; Enterprise models <span class="ext-arrow" aria-hidden="true">↗</span></a> · <a href="https://antigravity.google/docs/cli/commands/effort/" target="_blank" rel="noopener">Thinking effort (<code>/effort</code>) <span class="ext-arrow" aria-hidden="true">↗</span></a> · <a href="https://antigravity.google/docs/permissions/" target="_blank" rel="noopener">Permissions Reference <span class="ext-arrow" aria-hidden="true">↗</span></a> <strong>Core goal:</strong> Pick the right model and thinking level for every job, understand Personal vs. Google Workspace model access, scope safe &quot;Always Allow&quot; rules, and build a weekly automation that watches for newly released models.</p>
+<hr />
+<h2 id="1-all-antigravity-models-at-a-glance">1. All Antigravity Models at a Glance</h2>
+<p>You can switch models at any time from the model selector under the chat box (or <code>/model</code> in the CLI). Each model is tuned for a different balance of speed, reasoning depth, and token efficiency:</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>What It Excels At</th><th>Thinking Levels</th><th>Default</th><th>Plan Availability</th></tr></thead><tbody><tr><td><strong>Gemini Neon</strong> (<code>gemini-4-neon</code>)</td><td><strong>Balanced frontier flagship.</strong> Best all-around reasoning, tricky judgment calls, complex tool workflows, 512K-context synthesis, and planning. Default model on paid plans &amp; default <strong>Orchestrator Planner</strong>.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Extra</code> (<code>xhigh</code>)</td><td><code>High</code></td><td>Paid AI Pro†, AI Ultra, Team, Workspace PAYG, Enterprise</td></tr><tr><td><strong>Gemini Carbon</strong> (<code>gemini-4-carbon</code>)</td><td><strong>Deepest single-model reasoning.</strong> Built for long-horizon software engineering, designing complex systems from scratch, subtle concurrency/race-condition debugging, scientific analysis, and security audits.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code></td><td><code>Medium</code></td><td>Paid AI Pro†, AI Ultra, Team, Workspace PAYG, Enterprise</td></tr><tr><td><strong>Gemini Helium</strong> (<code>gemini-helium</code>)</td><td><strong>Fast everyday workhorse.</strong> Built for focused execution, high-frequency coding, tool-heavy loops (Gmail/Calendar/API scans), and parallel subagents—with a 512K context window and much higher token efficiency than Hydrogen. Default <strong>Orchestrator Executor</strong>.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Extra</code> (<code>xhigh</code>)</td><td><code>High</code></td><td><strong>All plans</strong> <em>(default on Free, AI Plus, standard Pro trials)</em></td></tr><tr><td><strong>Gemini Hydrogen</strong> (<code>gemini-4-hydrogen</code>)</td><td><strong>Lightweight fast fallback.</strong> Dependable for boilerplate, package upgrades, quick scripts, routine scans, and automatic <strong>Orchestrator Executor</strong> fallback where Helium isn&#x27;t available.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Extra</code> (<code>xhigh</code>)</td><td><code>Medium</code></td><td><strong>All plans</strong></td></tr><tr><td><strong>Orchestrator</strong> (<code>gemini-pro-orchestrator</code>)</td><td><strong>Dual-model engineering mode.</strong> Pairs a Planner (<code>Neon</code>, <code>Carbon</code>, <code>Argon</code>, or <code>Claude Opus 5.5</code>) with a fast Executor (<code>Helium</code>, <code>Hydrogen</code>, <code>Neon</code>, or <code>Claude Sonnet 5.5</code>) <em>within the same turn</em>. Automatically re-plans if verification fails twice or a design decision comes up.</td><td>Set per role in <strong>Settings → Models → Orchestrator Settings</strong> <em>(or <code>/model</code>)</em></td><td>Planner <code>High</code> + Executor <code>High</code></td><td>Paid AI Pro†, AI Ultra, Team, Workspace PAYG, Enterprise</td></tr><tr><td><strong>Claude Opus 5.5 (thinking)</strong></td><td><strong>Heavy-lift partner reasoning.</strong> Strong alternative for large architectural refactors, nuanced specs/writing, sustained multi-file judgment, or a &quot;second opinion&quot; against Gemini. Usable as <strong>Orchestrator Planner</strong>.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Max</code></td><td><code>Medium</code></td><td>Paid AI Pro (non-trial), AI Ultra; Business/Enterprise via admin opt-in + PAYG</td></tr><tr><td><strong>Claude Sonnet 5.5 (thinking)</strong></td><td><strong>Fast, crisp partner coder.</strong> Great for iterative frontend/UI polish, targeted refactors, clean prose, and tight instruction-following. Usable as <strong>Orchestrator Executor</strong>.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Max</code></td><td><code>Medium</code></td><td>Same as Claude Opus 5.5</td></tr><tr><td><strong>Gemini Argon</strong> (<code>gemini-4-argon</code>)</td><td><strong>Enterprise deep-work specialist.</strong> Complex software engineering and enterprise knowledge work; usable as an Enterprise <strong>Orchestrator Planner</strong>.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code></td><td><code>Medium</code></td><td><strong>Gemini Enterprise only</strong> <em>(GCP Console / Gemini Platform API)</em></td></tr><tr><td><strong>Gemini 3.8 / 3.7 / 3.6 Flash</strong> &amp; <strong>Gemini 3.1 Pro</strong></td><td><strong>Legacy Enterprise models.</strong> Available for teams with pinned Enterprise pipelines tied to the Gemini 3 series.</td><td><code>Low</code>, <code>Medium</code>, <code>High</code></td><td><code>Medium</code></td><td><strong>Gemini Enterprise only</strong></td></tr><tr><td><strong>Nano Banana 2</strong> <em>(built-in)</em></td><td><strong>Automatic image generation.</strong> Powers UI mockups, web assets, and system/architecture diagrams behind the scenes <em>(not selectable as a chat model)</em>.</td><td>N/A</td><td>N/A</td><td>Built into the image tool</td></tr></tbody></table></div>
+<p><em>†Paid Google AI Pro plans or trials on eligible premium devices.</em></p>
+<hr />
+<h2 id="2-thinking-levels-cheat-sheet">2. Thinking Levels Cheat Sheet</h2>
+<p>Adjustable models let you dial reasoning depth up or down—trading response speed and quota for deeper multi-step planning:</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>CLI Flag</th><th>Speed / Quota Cost</th><th>When to Pick It</th></tr></thead><tbody><tr><td><strong>Low</strong></td><td><code>low</code></td><td>Fastest / lowest</td><td>Quick lookups, syntax fixes, formatting, renaming, simple file summaries, straightforward 1-step edits.</td></tr><tr><td><strong>Medium</strong></td><td><code>medium</code></td><td>Balanced</td><td>Daily recurring automations (briefings, inbox triage), standard features, unit tests, well-scoped bug fixes, PR descriptions.</td></tr><tr><td><strong>High</strong></td><td><code>high</code></td><td>Slower / deeper</td><td>Initial workflow/prompt design, multi-file debugging, API &amp; schema design, nuanced judgment calls <em>(default for <strong>Neon</strong> &amp; <strong>Helium</strong>)</em>.</td></tr><tr><td><strong>Extra</strong> <em>(Neon, Helium, Hydrogen)</em> / <strong>Max</strong> <em>(Claude 5.5)</em></td><td><code>xhigh</code> / <code>max</code></td><td>Slowest / maximum budget</td><td>&quot;Stuck for 2 hours&quot; root-cause investigations, race conditions, security reviews, tricky migrations, or hard algorithmic puzzles.</td></tr></tbody></table></div>
+<h3 id="quick-rule-of-thumb">Quick Rule of Thumb</h3>
+<ol><li><strong>Default for building software across multiple files:</strong> <code>Orchestrator (Neon High + Helium High/Medium)</code></li><li><strong>Default for daily ops, tool loops &amp; quick edits:</strong> <code>Gemini Helium (Medium)</code> <em>(drop to <code>Low</code> for simple lookups)</em></li><li><strong>Default for tricky judgment, planning &amp; large documents:</strong> <code>Gemini Neon (High)</code> <em>(bump to <code>Extra</code> when stuck)</em></li><li><strong>Bring out the heavy artillery (architecture from scratch / nasty bugs):</strong> <code>Gemini Carbon (High)</code> or <code>Claude Opus 5.5 (High / Max)</code></li></ol>
+<hr />
+<h2 id="3-personal-vs-google-workspace-accounts-why-claude-might-be-missing">3. Personal vs. Google Workspace Accounts (Why Claude Might Be Missing)</h2>
+<p>A common surprise when switching from a personal <code>@gmail.com</code> account to a business <strong>Google Workspace</strong> account:</p>
+<ul><li><strong>Personal Google Accounts</strong> (paid Google AI Pro / AI Ultra): Third-party models (<strong>Claude Opus 5.5</strong> and <strong>Claude Sonnet 5.5</strong>) are <strong>included directly</strong> in the model selector.</li><li><strong>Google Workspace Accounts</strong> (Team Standard, Team Premium, or Workspace PAYG):<ul><li>Third-party models are <strong>not included</strong> in base seat quota and are <strong>off by default</strong>.</li><li>On non-Starter Workspace editions (Business/Enterprise Standard or Plus, or a Team plan), your Workspace administrator must turn on <strong>third-party models</strong> and <strong>prepaid pay-as-you-go (PAYG) AI credits</strong> in the <strong>Gemini Admin Console</strong> (<code>gemini.admin.google.com</code>). Usage is then billed per token at API pricing.</li><li><strong>Business Starter</strong> and <strong>Enterprise Starter</strong> editions do <strong>not</strong> support third-party models even with PAYG enabled.</li><li><em>Hybrid execution note:</em> When running Claude in Antigravity, lightweight first-party Gemini models still handle background client coordination (such as context summaries).</li></ul></li></ul>
+<hr />
+<h2 id="4-real-world-model-level-playbooks">4. Real-World Model + Level Playbooks</h2>
+<h3 id="playbook-1-inbox-calendar-morning-briefing-automation">Playbook 1: Inbox, Calendar &amp; Morning Briefing Automation</h3>
+<ul><li><strong>Initial setup &amp; prompt tuning:</strong> <strong>Gemini Neon (<code>High</code>)</strong> — Excels at tricky judgment calls (distinguishing real human asks from stealth CRM newsletters, catching buried meeting reschedules, setting priority rules).</li><li><strong>Daily scheduled runs:</strong> <strong>Gemini Helium (<code>Medium</code>)</strong> — Same 512K context window as Neon, fast across heavy Gmail/Calendar tool loops, and economical on tokens. Dial up to <strong><code>High</code></strong> only for dense multi-thread negotiations.</li><li><strong>Quick one-off lookup</strong> <em>(e.g., &quot;Am I free Thursday afternoon?&quot;)</em>: <strong>Gemini Helium (<code>Low</code>)</strong> or <strong>Gemini Hydrogen (<code>Low</code>/<code>Medium</code>)</strong>.</li><li><strong>Skip:</strong> <strong>Orchestrator</strong> (adds unnecessary planner→executor hand-off overhead for a 200-word briefing) and <strong>Carbon/Opus</strong> (overkill).</li></ul>
+<h3 id="playbook-2-full-stack-feature-build-across-520-files">Playbook 2: Full-Stack Feature Build Across 5–20 Files</h3>
+<ul><li><strong>Best pick:</strong> <strong>Orchestrator — Planner: Gemini Neon (<code>High</code>) + Executor: Gemini Helium (<code>High</code> or <code>Medium</code>)</strong></li><li><em>Why it shines:</em> Neon explores the codebase read-only and writes a concrete plan; Helium edits files, runs builds/tests, and verifies results quickly. If verification fails twice, Neon automatically steps back in to repair the plan.</li><li><strong>Alternative flavor:</strong> <strong>Orchestrator — Planner: Claude Opus 5.5 (<code>High</code>) + Executor: Claude Sonnet 5.5 (<code>Medium</code>)</strong>.</li></ul>
+<h3 id="playbook-3-brutal-debugging-race-conditions-architecture-from-scratch">Playbook 3: Brutal Debugging, Race Conditions &amp; Architecture from Scratch</h3>
+<ul><li><strong>Best pick:</strong> <strong>Gemini Carbon (<code>High</code>)</strong> or <strong>Gemini Neon (<code>Extra</code>)</strong> — When <em>every</em> intermediate hypothesis needs maximum depth, stay on one frontier model instead of handing off to a lighter executor.</li><li><strong>Second opinion / adversarial review:</strong> <strong>Claude Opus 5.5 (<code>High</code> or <code>Max</code>)</strong> — Ask it to poke holes in your architecture doc or failing stack trace.</li></ul>
+<h3 id="playbook-4-rapid-boilerplate-maintenance-repo-chores">Playbook 4: Rapid Boilerplate, Maintenance &amp; Repo Chores</h3>
+<ul><li><strong>Best pick:</strong> <strong>Gemini Helium (<code>Low</code> or <code>Medium</code>)</strong> — Fast execution for dependency upgrades, unit tests, CSV parsers, and README updates without planning ceremony.</li><li><strong>Lightweight fallback:</strong> <strong>Gemini Hydrogen (<code>Low</code> or <code>Medium</code>)</strong>.</li></ul>
+<h3 id="playbook-5-frontend-ui-polish-design-to-code">Playbook 5: Frontend / UI Polish &amp; Design-to-Code</h3>
+<ul><li><strong>Best pick:</strong> <strong>Claude Sonnet 5.5 (<code>Medium</code> or <code>High</code>)</strong> or <strong>Gemini Helium (<code>High</code>)</strong> — Fast back-and-forth visual iteration; pair with built-in <strong>Nano Banana 2</strong> when generating placeholder visuals or UI mockups.</li></ul>
+<h3 id="playbook-6-large-research-specs-long-document-synthesis">Playbook 6: Large Research, Specs &amp; Long-Document Synthesis</h3>
+<ul><li><strong>Best pick:</strong> <strong>Gemini Neon (<code>High</code>)</strong> — Uses its 512K context window for cross-document synthesis and clean structured output. Use <strong>Claude Opus 5.5 (<code>Medium</code> or <code>High</code>)</strong> when you want extra polish on executive narratives or PRDs.</li></ul>
+<h3 id="playbook-7-parallel-subagents-high-volume-fan-out">Playbook 7: Parallel Subagents / High-Volume Fan-Out</h3>
+<ul><li><strong>Best pick:</strong> <strong>Gemini Neon (<code>High</code>)</strong> coordinating <strong>Gemini Helium (<code>Medium</code>)</strong> subagents — Helium is tuned specifically for parallel subagent throughput and low token waste while Neon aggregates results.</li></ul>
+<hr />
+<h2 id="5-safe-always-allow-rules-for-fetching-docs-web-data">5. Safe “Always Allow” Rules for Fetching Docs &amp; Web Data</h2>
+<p>When Antigravity runs a terminal command like <code>curl -sSL https://antigravity.google/docs/models.md</code>, it asks for your approval. If you want to stop clicking Allow every time, <strong>scope the rule to the exact trusted domain</strong> instead of allowing <em>all</em> <code>curl</code> commands.</p>
+<p>Because <code>curl</code> makes outbound network calls, if <strong>Terminal Sandboxing</strong> is active you need <strong>both</strong> a command rule and a domain rule (<code>read_url</code>) in <strong>Settings → Permissions → Tool permissions</strong> (or <code>~/.gemini/antigravity-cli/settings.json</code>):</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">json</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [
+      &quot;command(regex:curl\\s+-sSL\\s+https://antigravity\\.google/.*)&quot;,
+      &quot;read_url(antigravity.google)&quot;
+    ]
+  }
+}</code></pre></div>
+<blockquote class="callout"><p><strong>Why avoid blanket <code>command(curl)</code>?</strong> Allowing any <code>curl</code> command lets an agent fetch or POST data to <em>any</em> URL on the internet without asking—creating an unnecessary data-exfiltration risk if a prompt or web page ever contains malicious instructions. Scoping both the regex and <code>read_url(...)</code> to trusted domains keeps you safe while removing repetitive prompts.</p></blockquote>
+<hr />
+<h2 id="6-hands-on-case-study-weekly-model-monitor-automation">6. Hands-On Case Study: Weekly Model Monitor Automation</h2>
+<p>AI models evolve fast. Instead of manually checking docs every week, you can build a <strong>self-updating Weekly Model Monitor</strong> using <code>/automation</code> (combining Guides 05 and 07):</p>
+<h3 id="what-it-does">What It Does</h3>
+<p>Every <strong>Monday at 9:00 AM</strong> (pinned to your local IANA timezone, e.g., <code>CRON_TZ=America/Chicago 0 9 * * 1</code>), the automation:</p>
+<ol><li>Continues the <strong>same Antigravity conversation</strong> (<code>--reuse-conversation</code>) so it remembers last week&#x27;s lineup.</li><li>Reads your local Markdown baseline (<code>model-releases.md</code>).</li><li>Fetches Antigravity&#x27;s live model catalog and release feed (<code>antigravity.google/docs/models.md</code>, <code>business/models.md</code>, and <code>api/releases.json</code>) using narrow, scoped <code>curl</code> + <code>read_url(antigravity.google)</code> grants.</li><li>Runs a web search for recent <strong>Google Gemini</strong> API / DeepMind model releases.</li><li>Diffs what changed, appends a dated <strong>What&#x27;s New</strong> entry to <code>model-releases.md</code>, updates the current lineup table, and posts a crisp summary in chat.</li></ol>
+<h3 id="how-to-build-it-in-3-minutes">How to Build It in 3 Minutes</h3>
+<ol><li>Ask Antigravity (or type <code>/automation</code>):<br />&gt; <em>&quot;Create a weekly automation every Monday at 9:00 AM in my local timezone that reuses one conversation, checks Antigravity&#x27;s live model docs (<code>models.md</code>, <code>business/models.md</code>, <code>releases.json</code>) and Google Gemini release notes, compares against <code>model-releases.md</code> in my workspace, updates <code>model-releases.md</code>, and summarizes anything new.&quot;</em></li><li><strong>Say YES to the guided test run.</strong> This seeds your initial <code>model-releases.md</code> baseline and automatically records only the exact narrow permissions needed (workspace read/write + scoped <code>antigravity.google</code> fetches).</li><li><strong>Click Enable</strong> on the automation card (or toggle it on in the <strong>Automations</strong> dashboard)—remember, every new automation starts <strong>Disabled</strong> by design until you opt in.</li></ol>
+<hr />
+<h2 id="go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</h2>
+<ul><li><strong><a href="https://antigravity.google/docs/models/" target="_blank" rel="noopener">Choose a Model <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Live model lineup, thinking levels, Orchestrator settings, and Bring Your Own Gemini API Key (BYOK).</li><li><strong><a href="https://antigravity.google/docs/business/models/" target="_blank" rel="noopener">Business &amp; Enterprise Models <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Google Workspace Team, PAYG, and Gemini Enterprise model catalogs and third-party Claude setup.</li><li><strong><a href="https://antigravity.google/docs/cli/commands/effort/" target="_blank" rel="noopener">Effort Command (<code>/effort</code>) <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Adjusting <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, and <code>max</code> reasoning budgets in the Antigravity CLI.</li><li><strong><a href="https://antigravity.google/api/releases.json" target="_blank" rel="noopener">Antigravity Releases JSON Feed <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Machine-readable feed of every model, App, CLI, IDE, and extension release.</li><li><strong><a href="https://antigravity.google/docs/permissions/" target="_blank" rel="noopener">Permissions Reference <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Scoped <code>command(...)</code> and <code>read_url(...)</code> allowlist rules and <code>Deny &gt; Ask &gt; Allow</code> precedence.</li></ul>
+    </article>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="./06-hands-on-lab-and-blueprints.html" class="prev"><span class="pager-label">← Previous</span><span class="pager-title">06 — Hands-On Lab &amp; Real-World Knowledge Worker Blueprints</span></a>
+      <div></div>
+    </nav>
+  </div>
+  <aside class="toc-panel" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#1-all-antigravity-models-at-a-glance">1. All Antigravity Models at a Glance</a></li><li><a href="#2-thinking-levels-cheat-sheet">2. Thinking Levels Cheat Sheet</a></li><li><a href="#3-personal-vs-google-workspace-accounts-why-claude-might-be-missing">3. Personal vs. Google Workspace Accounts (Why Claude Might Be Missing)</a></li><li><a href="#4-real-world-model-level-playbooks">4. Real-World Model + Level Playbooks</a></li><li><a href="#5-safe-always-allow-rules-for-fetching-docs-web-data">5. Safe “Always Allow” Rules for Fetching Docs &amp; Web Data</a></li><li><a href="#6-hands-on-case-study-weekly-model-monitor-automation">6. Hands-On Case Study: Weekly Model Monitor Automation</a></li><li><a href="#go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</a></li></ul></aside>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
