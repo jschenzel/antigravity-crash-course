@@ -8,7 +8,7 @@ Everything in this project is distilled from the live official documentation fet
 
 ## 1. Plain-English Learning Guides (`guides/`)
 
-Read these six concise guides in order—they map directly to the 7 official resources:
+Read these seven concise guides in order—they map directly to the official Antigravity resources:
 
 | Guide | Official Resource(s) Covered | Core Takeaway |
 | --- | --- | --- |
@@ -18,6 +18,8 @@ Read these six concise guides in order—they map directly to the 7 official res
 | [04 — Plugins & MCP (Live Connectors)](./guides/04-plugins-and-mcp.md) | [Plugins](https://antigravity.google/docs/plugins/) & [MCP](https://antigravity.google/docs/mcp/) | How Antigravity safely connects to Gmail, Calendar, Drive, and third-party apps via OAuth and Marketplace bundles. |
 | [05 — Automations, Sidecars & Permissions](./guides/05-automations-sidecars-permissions.md) | [Automations (`/automation`)](https://antigravity.google/docs/commands/automation/), [Sidecars](https://antigravity.google/docs/sidecars/) & [Permissions & Unattended Runs](https://antigravity.google/docs/learn/permissions-and-unattended-runs/) | `/schedule` vs. `/automation`, local vs. cloud schedules, and locking in narrow scoped permissions via the test run. |
 | [06 — Hands-On Lab & Blueprints](./guides/06-hands-on-lab-and-blueprints.md) | [Google Codelab: Getting Started](https://codelabs.developers.google.com/getting-started-google-antigravity) & [Google Cloud Guide: Antigravity for Knowledge Workers](https://medium.com/google-cloud/using-google-antigravity-as-a-knowledge-worker-tool-rules-skills-workspace-and-automations-0a75c428120d) | 25–30 minute guided lab + 4 real-world Knowledge Worker blueprints (Morning Brief, Draft-Only Triage, Cross-Source Synthesis, Sheet Diff Previews). |
+| [07 — Models, Thinking Levels & Monitoring New Releases](./guides/07-models-thinking-levels-and-monitoring.md) | [Choose a Model](https://antigravity.google/docs/models/), [Changelog](https://antigravity.google/docs/changelog/) & [Releases JSON](https://antigravity.google/api/releases.json) | Pick the right model and thinking level (`Low`–`Extra`), compare Orchestrator vs. single models, and automate weekly release checks. |
+| [07 — Models, Thinking Levels & Monitoring](./guides/07-models-thinking-levels-and-monitoring.md) | [Choose a Model](https://antigravity.google/docs/models/), [Business Models](https://antigravity.google/docs/business/models/) & [Effort (`/effort`)](https://antigravity.google/docs/cli/commands/effort/) | Pick the right model and thinking level for every job, navigate Personal vs. Workspace Claude access, scope safe `curl` permissions, and build a Weekly Model Monitor automation. |
 
 ---
 
@@ -50,7 +52,7 @@ This entire library compiles into a clean, mobile-friendly, zero-dependency stat
 
 - **Student-Facing Pages:**
   - `site/index.html` — Flipped-classroom welcome & crash-course spotlights for **Plugins** and **Automations**.
-  - `site/guides/` — Dedicated page for every guide (`01`–`06`), auto-discovered from `guides/*.md` with "On this page" TOC, reading time, Prev/Next navigation, and verified **Go Deeper** external links.
+  - `site/guides/` — Dedicated page for every guide (`01`–`07`), auto-discovered from `guides/*.md` with "On this page" TOC, reading time, Prev/Next navigation, and verified **Go Deeper** external links.
   - `site/starter-kit/index.html` — One-click **Copy** and **Download** buttons for `GEMINI.md.template`, `inbox-triage/SKILL.md`, and `meeting-prep/SKILL.md`.
   - `site/resources/index.html` — Master directory of all verified official Antigravity docs, Google Codelab, Google Cloud Knowledge Worker guide, and open standards (`agentskills.io`, `modelcontextprotocol.io`).
 - **Top-Right `Admin` Button (`site/admin/`):**

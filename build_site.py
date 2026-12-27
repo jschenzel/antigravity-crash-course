@@ -119,6 +119,26 @@ RESOURCE_CATEGORIES: List[Tuple[str, str, List[Tuple[str, str, str, str]]]] = [
             ("Google Cloud Guide: Antigravity for Knowledge Workers", "https://medium.com/google-cloud/using-google-antigravity-as-a-knowledge-worker-tool-rules-skills-workspace-and-automations-0a75c428120d", "Outside Guide", "John O'Donnell's real-world blueprints for Rules, Skills, Workspace, and Automations."),
         ],
     ),
+    (
+        "Models, Thinking Levels & Release Monitoring",
+        "Pick the right model and reasoning budget, and track new launches automatically.",
+        [
+            ("Choose a Model", "https://antigravity.google/docs/models/", "Official Docs", "Live lineup, thinking levels (Low/Medium/High/Extra), Orchestrator, and plan availability."),
+            ("Business & Enterprise Models", "https://antigravity.google/docs/business/models/", "Official Docs", "Admin-enabled models, hybrid execution, and Enterprise/Workspace PAYG catalog."),
+            ("Changelog & Release Notes", "https://antigravity.google/docs/changelog/", "Official Docs", "Full release notes for Antigravity App, CLI, IDE extensions, SDK, and models."),
+            ("Releases JSON Feed", "https://antigravity.google/api/releases.json", "Official API", "Machine-readable release feed ideal for weekly /automation checks."),
+        ],
+    ),
+    (
+        "Models, Thinking Levels & Live Monitoring",
+        "Pick the right model and reasoning budget for every job—and monitor new releases automatically.",
+        [
+            ("Choose a Model", "https://antigravity.google/docs/models/", "Official Docs", "Full Antigravity model catalog (Neon, Carbon, Helium, Hydrogen, Orchestrator, Claude 5.5) and BYOK."),
+            ("Business & Enterprise Models", "https://antigravity.google/docs/business/models/", "Official Docs", "Google Workspace Team, PAYG, and Enterprise model availability and third-party Claude setup."),
+            ("Effort Command (/effort)", "https://antigravity.google/docs/cli/commands/effort/", "Official Docs", "Configure low, medium, high, xhigh, and max reasoning effort budgets in the CLI."),
+            ("Antigravity Releases JSON Feed", "https://antigravity.google/api/releases.json", "Official Feed", "Machine-readable release feed for tracking newly launched models and client updates."),
+        ],
+    ),
 ]
 
 
@@ -1447,6 +1467,7 @@ def build_site() -> None:
         <tr><td><a href="https://antigravity.google/docs/commands/automation/" target="_blank" rel="noopener">Automations (/automation) ↗</a> &amp; <a href="https://antigravity.google/docs/sidecars/" target="_blank" rel="noopener">Sidecars ↗</a></td><td><a href="./05-automations-sidecars-permissions.html">Guide 05</a></td><td>Recurring schedules, local vs. cloud runs, and scoped unattended permissions.</td></tr>
         <tr><td><a href="https://codelabs.developers.google.com/getting-started-google-antigravity" target="_blank" rel="noopener">Google Codelab: Getting Started ↗</a></td><td><a href="./06-hands-on-lab-and-blueprints.html">Guide 06</a></td><td>20–30 minute hands-on walkthrough of projects, approvals, and your first Skill.</td></tr>
         <tr><td><a href="https://medium.com/google-cloud/using-google-antigravity-as-a-knowledge-worker-tool-rules-skills-workspace-and-automations-0a75c428120d" target="_blank" rel="noopener">Google Cloud Guide: Knowledge Workers ↗</a></td><td><a href="./06-hands-on-lab-and-blueprints.html">Guide 06</a></td><td>Real-world blueprints for Morning Prep Briefs, Draft-Only Triage, and grounding rules.</td></tr>
+        <tr><td><a href="https://antigravity.google/docs/models/" target="_blank" rel="noopener">Choose a Model ↗</a> &amp; <a href="https://antigravity.google/api/releases.json" target="_blank" rel="noopener">Releases JSON ↗</a></td><td><a href="./07-models-thinking-levels-and-monitoring.html">Guide 07</a></td><td>Model lineup, thinking levels (Low–Extra), Orchestrator, and automated release tracking.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1498,7 +1519,7 @@ def build_site() -> None:
 <div class="grid-3">
   <div class="card">
     <div class="card-meta"><span class="step-num">Step 1</span></div>
-    <h3>Read the 6 Plain-English Guides</h3>
+    <h3>Read the {len(guides_meta)} Plain-English Guides</h3>
     <p>Build a clear mental model before opening any settings—from the agent loop to unattended safety.</p>
   </div>
   <div class="card">
@@ -1752,7 +1773,7 @@ def build_site() -> None:
 <div class="section-head">
   <div>
     <h2>Flipped-Classroom Instructor Suite</h2>
-    <p>Assign the 6 student guides before class, then run hands-on coaching using these print-ready facilitator docs.</p>
+    <p>Assign the {len(guides_meta)} student guides before class, then run hands-on coaching using these print-ready facilitator docs.</p>
   </div>
 </div>
 
