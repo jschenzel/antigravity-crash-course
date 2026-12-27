@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Lab 1: Command Desk &amp; Rules — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn active" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="breadcrumb print-hide">
+  <a href="./index.html">Admin &amp; Instructor Hub</a> <span>/</span>
+  <span>Lab 1: Command Desk &amp; Rules</span>
+</div>
+<div class="btn-row print-hide" style="margin-bottom: 1rem;">
+  <a class="btn btn-secondary" href="./index.html">← Back to Admin Hub</a>
+  <button type="button" class="btn btn-primary" data-print-page="1">Print / Save PDF</button>
+</div>
+<div class="article-layout">
+  <article class="article-card"><h1 id="session-1-from-chat-box-to-personal-operations-desk">Session 1: From Chat Box to Personal Operations Desk</h1>
+<p><strong>Modules Covered:</strong> Module 1 (Core Mental Models &amp; Knowledge Work UI) + Module 2 (Drafting, Review &amp; <code>GEMINI.md</code> Rules) <strong>Total Duration:</strong> ~3 hours (or two 90-minute weeks) <strong>Instructor Prep:</strong> Have a demo folder <code>demo-command-desk/</code> with 3–4 sample files (notes, a mock client email thread, a PDF) ready to project on screen.</p>
+<hr />
+<h2 id="run-of-show-timeline">Run-of-Show Timeline</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Block</th><th>Type</th><th>Goal</th></tr></thead><tbody><tr><td><strong>0:00–0:15</strong></td><td>Welcome &amp; &quot;What&#x27;s Broken About Chat?&quot;</td><td>Group discussion</td><td>Surface the copy-paste pain everyone already feels</td></tr><tr><td><strong>0:15–0:40</strong></td><td>The Agent Loop + Clean Desk Mental Model</td><td>Short talk + live demo</td><td>Show <em>one</em> real task moving from folder → plan → Artifact</td></tr><tr><td><strong>0:40–1:05</strong></td><td>Lab 1: Setting Up Your Calm Command Desk</td><td>Hands-on</td><td>Everyone opens <code>my-command-desk/</code> in Knowledge Work layout</td></tr><tr><td><strong>1:05–1:25</strong></td><td>The Artifact + Inline Comment Loop</td><td>Live demo + hands-on</td><td>Draft a brief in an Artifact and edit with margin comments</td></tr><tr><td><strong>1:25–1:40</strong></td><td><strong>Break</strong></td><td>—</td><td>Walk around, rescue any stuck laptops</td></tr><tr><td><strong>1:40–2:00</strong></td><td>Why You Keep Repeating Yourself → <code>GEMINI.md</code> Rules</td><td>Mini-lesson</td><td>Explain Rules (&quot;Employee Handbook&quot;) + 3 Grounding Rules</td></tr><tr><td><strong>2:00–2:40</strong></td><td>Lab 2: Write Your Personal <code>GEMINI.md</code> + Peer Check</td><td>Hands-on</td><td>Customize <code>GEMINI.md.template</code>, test it, refine with <code>/learn</code></td></tr><tr><td><strong>2:40–3:00</strong></td><td>Show-and-Tell + Next-Week Habit</td><td>Wrap-up</td><td>2–3 students share one rule they added</td></tr></tbody></table></div>
+<hr />
+<h2 id="live-demo-script-015040">Live Demo Script (0:15–0:40)</h2>
+<h3 id="beat-1-contrast-3-min">Beat 1: Contrast (3 min)</h3>
+<p>Ask the room: <em>&quot;Raise your hand if you&#x27;ve ever pasted an email into ChatGPT, read the reply, edited it, pasted it back, and then had to explain your tone all over again next Tuesday.&quot;</em> (Almost every hand goes up.)</p>
+<h3 id="beat-2-the-5-step-agent-loop-5-min">Beat 2: The 5-Step Agent Loop (5 min)</h3>
+<p>Draw 5 boxes on the whiteboard: <strong>Look → Plan → Act → Check → Hand Off</strong>.</p>
+<ul><li>Remind them: <em>&quot;We&#x27;re not learning coding today. We&#x27;re learning how to manage a sharp assistant sitting at a desk.&quot;</em></li></ul>
+<h3 id="beat-3-watch-it-work-live-12-min">Beat 3: Watch It Work Live (12 min)</h3>
+<ol><li>Open your <code>demo-command-desk/</code> project in <strong>Knowledge Work</strong> layout so they see how calm and uncluttered it looks.</li><li>Point to <code>sources/</code> using <strong><code>@</code></strong> (don&#x27;t paste the file contents).</li><li>Run a <strong>concrete 4-part prompt</strong> (Goal + Scope + Constraints + Verification):<br />```text<br />Read everything inside @sources/ and create a one-page summary brief as an Artifact.<ul><li>Cite the filename for every date, price, or action item.</li><li>If a detail is missing, write &quot;Not specified in sources&quot; instead of guessing.</li><li>Do not modify anything inside sources/.</li></ul><br />```</li><li><strong>Highlight two things on screen:</strong><ul><li>The draft opened in a clean <strong>Artifact</strong> pane beside the chat—originals untouched.</li><li>It flagged missing info instead of inventing fake numbers.</li></ul></li></ol>
+<hr />
+<h2 id="lab-1-setting-up-your-calm-command-desk-040105">Lab 1: Setting Up Your Calm Command Desk (0:40–1:05)</h2>
+<p>Walk around the room while students complete:</p>
+<ol><li>Open <strong>Antigravity App</strong>.</li><li><em>(Personal accounts)</em> <strong>Settings → General → Interface Layout → Knowledge Work</strong>.</li><li>Open <strong>New Project → Add Folder</strong> and choose <code>my-command-desk/</code>.</li><li>Drop 2–3 real (non-confidential) files or the class sample packet into <code>sources/</code>.</li><li>Type the 4-part prompt above (or use <strong><code>/plan</code></strong> first to preview what it intends to do).</li></ol>
+<p><strong>Checkpoint Question:</strong> <em>&quot;Ask yourself: did your original files change at all?&quot;</em> (Answer: No!)</p>
+<hr />
+<h2 id="mini-demo-lab-1b-inline-comments-105125">Mini-Demo &amp; Lab 1B: Inline Comments (1:05–1:25)</h2>
+<p>Show how to stop rewriting full prompts:</p>
+<ol><li>Highlight one sentence in the Artifact → click <strong>Comment</strong> → type <em>&quot;Make this punchier—two bullets max.&quot;</em> → <strong>Add Comment</strong>.</li><li>Highlight a second spot → click <strong>Comment</strong> → type <em>&quot;Pull out the open questions into a checklist at the bottom.&quot;</em></li><li>Type just three words in chat: <strong><code>Apply my comments</code></strong>.</li></ol>
+<p>Have every student leave at least <strong>two inline comments</strong> on their own Artifact and run <code>Apply my comments</code>. Mention <strong><code>/btw</code></strong> for quick side questions without cluttering their chat!</p>
+<hr />
+<h2 id="mini-lesson-geminimd-your-employee-handbook-140200">Mini-Lesson: <code>GEMINI.md</code> — Your Employee Handbook (1:40–2:00)</h2>
+<p>Explain the <strong>3 Grounding Rules</strong> every desk needs:</p>
+<ol><li><strong>Cite your sources</strong> (filename, email subject, or Doc title).</li><li><strong>Never invent missing details</strong> (<em>&quot;Not specified in sources&quot;</em> beats a confident guess).</li><li><strong>Protect originals &amp; drafts</strong> (<code>sources/</code> is read-only; emails are <strong>drafts only</strong>).</li></ol>
+<p>Briefly introduce <strong>layering</strong>:</p>
+<ul><li><em>Global rules</em> = habits that follow you everywhere.</li><li><em>Folder rules (<code>GEMINI.md</code>)</em> = habits for this specific desk (personal vs. business).</li><li><em>Slash command <code>/learn</code></em> = easy way to save a new preference without editing files manually.</li></ul>
+<hr />
+<h2 id="lab-2-build-your-geminimd-200240">Lab 2: Build Your <code>GEMINI.md</code> (2:00–2:40)</h2>
+<ol><li>Hand out or share <a href="../starter-kit/index.html"><code>../starter-kit/GEMINI.md.template</code></a>.</li><li>Have students copy it into <code>my-command-desk/GEMINI.md</code> (or ask Antigravity in chat to create <code>GEMINI.md</code> from their answers!).</li><li>Spend 15 minutes customizing 4 spots:<ul><li><strong>Voice &amp; tone</strong> (e.g., warm &amp; brief, no corporate buzzwords)</li><li><strong>VIP contacts / domains</strong> (who always floats to the top)</li><li><strong>Personal vs. business categories</strong></li><li><strong>Hard guardrails</strong> (strict draft-only policy, source grounding)</li></ul></li><li><strong>Peer Check (5 min):</strong> Swap laptops or read aloud to a neighbor: <em>&quot;Could a brand-new assistant follow these rules on Day 1 without asking you five questions?&quot;</em></li><li><strong>Quick Test (10 min):</strong> Start a <strong>New Conversation</strong> inside <code>my-command-desk/</code> and ask: <em>&quot;Summarize the standing rules you&#x27;re following for this workspace.&quot;</em> Watch the room light up when it already knows their voice and guardrails with zero repeating!</li><li><strong>Bonus — Try <code>/learn</code>:</strong> Ask students to tweak one preference in chat and run <code>/learn</code> to watch Antigravity propose updating their rules cleanly.</li></ol>
+<hr />
+<h2 id="wrap-up-240300">Wrap-Up (2:40–3:00)</h2>
+<ul><li><strong>Recap:</strong> <em>&quot;Today you built the desk (Knowledge Work), the red-pen review loop (Artifacts + Comments), and the handbook (<code>GEMINI.md</code>). Next session we add the SOP binders (Skills), live Gmail/Calendar connectors, and a standing morning appointment (<code>/automation</code>).&quot;</em></li><li><strong>Homework (optional, 10 min):</strong> Try <code>/grill-me</code> on one real upcoming project or decision before next session.</li></ul></article>
+  <aside class="toc-panel" aria-label="On this page"><p class="toc-title">Run-of-Show</p><ul><li><a href="#run-of-show-timeline">Run-of-Show Timeline</a></li><li><a href="#live-demo-script-015040">Live Demo Script (0:15–0:40)</a></li><li><a href="#lab-1-setting-up-your-calm-command-desk-040105">Lab 1: Setting Up Your Calm Command Desk (0:40–1:05)</a></li><li><a href="#mini-demo-lab-1b-inline-comments-105125">Mini-Demo &amp; Lab 1B: Inline Comments (1:05–1:25)</a></li><li><a href="#mini-lesson-geminimd-your-employee-handbook-140200">Mini-Lesson: GEMINI.md — Your Employee Handbook (1:40–2:00)</a></li><li><a href="#lab-2-build-your-geminimd-200240">Lab 2: Build Your GEMINI.md (2:00–2:40)</a></li><li><a href="#wrap-up-240300">Wrap-Up (2:40–3:00)</a></li></ul></aside>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

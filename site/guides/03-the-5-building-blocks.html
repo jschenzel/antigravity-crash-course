@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 — The 5 Agentic Building Blocks (and When to Use Each) — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html" class="active">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> <span>/</span>
+  <a href="./index.html">Plain-English Guides</a> <span>/</span>
+  <span>Guide 03</span>
+</div>
+
+<div class="article-layout">
+  <div class="article-main">
+    <article class="article-card">
+      <div class="card-meta">
+        <span class="step-num">Guide 03</span>
+        <span class="pill">~5 min read</span>
+      </div>
+      <h1 id="03-the-5-agentic-building-blocks-and-when-to-use-each">03 — The 5 Agentic Building Blocks (and When to Use Each)</h1>
+<p><strong>Official source:</strong> <a href="https://antigravity.google/docs/learn/extending-antigravity/" target="_blank" rel="noopener">Extending Antigravity <span class="ext-arrow" aria-hidden="true">↗</span></a> <strong>Core goal:</strong> Know which piece to reach for so you never over-engineer simple tasks.</p>
+<hr />
+<h2 id="1-the-five-building-blocks-under-the-surface">1. The Five Building Blocks Under the Surface</h2>
+<p>Once you separate these five pieces, Antigravity&#x27;s entire architecture clicks in about two minutes:</p>
+<div class="table-wrap"><table><thead><tr><th>Building Block</th><th>File / Location</th><th>Everyday Analogy</th><th>When It Loads</th><th>Best For</th></tr></thead><tbody><tr><td><strong>1. Rules</strong></td><td><code>GEMINI.md</code>, <code>AGENTS.md</code>, or <code>.agents/rules/*.md</code></td><td><strong>Employee handbook &amp; style guide</strong></td><td>Always on (or triggered by topic/file)</td><td>Tone, writing voice, VIP contacts, hard safety guardrails (<em>&quot;Never send emails automatically&quot;</em>).</td></tr><tr><td><strong>2. Skills</strong></td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code></td><td><strong>SOP binder on the shelf</strong></td><td>On demand (only title &amp; short description sit in memory until needed, or called via <code>/&lt;name&gt;</code>)</td><td>Repeatable multi-step routines like Inbox Triage, Meeting Prep, or Weekly Review.</td></tr><tr><td><strong>3. MCP Servers</strong></td><td>Managed via Plugins or <code>mcp_config.json</code></td><td><strong>Live keycard / phone line to another app</strong></td><td>Tools are lazy-loaded when needed</td><td>Reading/acting inside Gmail, Calendar, Drive, Docs, Sheets, Notion, etc. without copy-pasting.</td></tr><tr><td><strong>4. Plugins</strong></td><td>Installed from Marketplace (or <code>plugins/&lt;name&gt;/</code>)</td><td><strong>The shipping box</strong></td><td>Enabled/disabled as one bundle</td><td>Installing Skills + MCP connections + Rules + custom subagents + hooks in one click.</td></tr><tr><td><strong>5. Automations &amp; Schedules</strong></td><td><code>/automation</code> (persistent sidecar) or <code>/schedule</code> (in-chat timer)</td><td><strong>Scheduled assistant vs. kitchen timer</strong></td><td>Fires automatically on a timer or cron schedule</td><td>Morning inbox digests, weekly calendar audits, and same-day follow-up reminders.</td></tr></tbody></table></div>
+<blockquote class="callout"><p><strong>Three bonus companions you may see mentioned in the docs (optional later):</strong></p>
+<ul><li><strong>Hooks</strong> (<code>hooks.json</code>): Automatic safety checks that always run before/after a tool call (like blocking edits to an archive folder).</li><li><strong>Custom Subagents</strong> (<code>.agents/agents/*.md</code>): Specialist helper personas with narrow instructions and tools.</li><li><strong>MCP Apps</strong>: Clickable visual panels inside the Antigravity App paired with an MCP tool (for quick one-off charts/dashboards without MCP, use <code>/generative_ui</code>).</li></ul></blockquote>
+<hr />
+<h2 id="2-start-simple-the-decision-ladder">2. Start Simple: The Decision Ladder</h2>
+<p>Start at the top and only step down when the simpler option isn&#x27;t enough:</p>
+<ol><li><strong>Can a regular chat prompt solve it once?</strong> → Just ask in chat. No setup required.</li><li><strong>Do you keep repeating the same tone, rule, or safety boundary?</strong> → Save it as a <strong>Rule</strong> (<code>GEMINI.md</code> or <code>/learn</code>).</li><li><strong>Is it a multi-step routine you do every day or week?</strong> → Save it as a <strong>Skill</strong> (<code>SKILL.md</code> or <code>/learn</code>).</li><li><strong>Does it need live access to Gmail, Calendar, Drive, or another app (no copy-pasting)?</strong> → Add its <strong>Plugin</strong> from the Marketplace (which brings the <strong>MCP</strong> connection with it).</li><li><strong>Should it run automatically before you even sit down?</strong> → Wrap it in an <strong><code>/automation</code></strong>.</li><li><strong>Want to give the whole setup to a teammate or student in one click?</strong> → Bundle it into a <strong>Plugin</strong> (the shipping box).</li></ol>
+<hr />
+<h2 id="3-one-real-workflow-every-building-block-together">3. One Real Workflow, Every Building Block Together</h2>
+<p>Picture a <strong>Morning Operations Routine</strong> for a small business owner or consultant:</p>
+<ol><li><strong>Rule (<code>GEMINI.md</code>):</strong> <em>&quot;Write in a direct, warm tone. Prioritize VIP clients and active leads over newsletters. Ground every claim in an email or doc. Never send emails—only create Gmail drafts.&quot;</em></li><li><strong>MCP Connection (via official Google Workspace plugins):</strong> Gives Antigravity live, permission-checked access to <strong>Gmail</strong>, <strong>Google Calendar</strong>, and <strong>Google Drive</strong>.</li><li><strong>Skill (<code>inbox-triage/SKILL.md</code>):</strong> Holds the exact checklist for sorting unread mail into 4 buckets (Urgent/VIP, Business Leads, Action Needed, Newsletters/FYI), summarizing them into a concise Daily Brief, and drafting replies for the top items.</li><li><strong>Automation (<code>/automation</code>):</strong> Runs that Skill every weekday at 7:30 AM local time so the Daily Brief and Gmail drafts are waiting when you open your laptop.</li><li><strong>Plugin (later, if sharing):</strong> Packages the rules, skills, and connectors into a single installable bundle for your team or course cohort.</li></ol>
+<hr />
+<h2 id="4-common-beginner-mix-ups-cleared-up">4. Common Beginner Mix-Ups (Cleared Up)</h2>
+<h3 id="skill-vs-mcp-server">Skill vs. MCP Server</h3>
+<ul><li><strong>MCP opens the door</strong> to an app (e.g., <em>&quot;I can read and draft Gmail&quot;</em>).</li><li><strong>A Skill teaches the habit</strong> (e.g., <em>&quot;Here is how I triage my morning inbox and write my replies&quot;</em>).</li><li>They work best as a pair. You don&#x27;t need MCP if you&#x27;re only working on local PDFs and folders—start with a Skill alone.</li></ul>
+<h3 id="writing-skills-by-hand-vs-learn">Writing Skills by Hand vs. <code>/learn</code></h3>
+<p>You never have to write <code>SKILL.md</code> from scratch! Run through a task manually in chat once, tweak the output until you love it, and type:</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>/learn Turn our inbox triage workflow into a reusable skill.</code></pre></div>
+<p>Antigravity drafts the Skill for you to review and approve. Next time you spot an edge case, run <code>/learn</code> again—it <strong>updates the existing skill in place</strong> rather than creating duplicates.</p>
+<h3 id="a-plugin-isnt-extra-magic-software">A Plugin Isn&#x27;t Extra Magic Software</h3>
+<p>Think of a <strong>Plugin</strong> purely as a <strong>shipping box</strong>. It doesn&#x27;t introduce a new AI power—it just packages Skills, MCP connections, Rules, hooks, custom agents, or (for local plugins) sidecars so you can install, toggle, or share them cleanly as one unit.</p>
+<hr />
+<h2 id="go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</h2>
+<ul><li><strong><a href="https://antigravity.google/docs/learn/extending-antigravity/" target="_blank" rel="noopener">Extending Antigravity <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — The official decision guide comparing built-in tools, Skills, MCP, MCP Apps, Sidecars, and Plugins.</li><li><strong><a href="https://antigravity.google/docs/rules/" target="_blank" rel="noopener">Rules <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — How <code>GEMINI.md</code>, <code>AGENTS.md</code>, and <code>.agents/rules/*.md</code> activation modes (<code>always_on</code>, <code>glob</code>, <code>model_decision</code>, <code>manual</code>) work.</li><li><strong><a href="https://antigravity.google/docs/skills/" target="_blank" rel="noopener">Skills <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Folder layout, <code>SKILL.md</code> frontmatter, and progressive disclosure explained.</li><li><strong><a href="https://antigravity.google/docs/hooks/" target="_blank" rel="noopener">Hooks <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Automatic checks that always fire before or after a tool call (deterministic guardrails).</li><li><strong><a href="https://antigravity.google/docs/subagents/" target="_blank" rel="noopener">Subagents &amp; Custom Agents <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Creating focused helper roles for research, audits, or repeatable checks.</li><li><strong><a href="https://antigravity.google/docs/customization-discovery/" target="_blank" rel="noopener">Customization Discovery <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Where Antigravity looks for Rules, Skills, and Plugins—and how to troubleshoot one that isn&#x27;t loading.</li><li><strong><a href="https://agentskills.io/home" target="_blank" rel="noopener">Agent Skills Open Standard <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> <em>(outside resource)</em> — The open specification that Antigravity Skills (<code>SKILL.md</code>) are built on, making your SOPs portable.</li><li><strong><a href="https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer" target="_blank" rel="noopener">Google Agent Skills on GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> <em>(outside resource)</em> — Real-world examples of published <code>SKILL.md</code> packages for inspiration.</li></ul>
+    </article>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="./02-knowledge-work-setup.html" class="prev"><span class="pager-label">← Previous</span><span class="pager-title">02 — Setting Up the Knowledge Work Workspace</span></a>
+      <a href="./04-plugins-and-mcp.html" class="next"><span class="pager-label">Next →</span><span class="pager-title">04 — Plugins &amp; MCP: Connecting Live Tools Safely</span></a>
+    </nav>
+  </div>
+  <aside class="toc-panel" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#1-the-five-building-blocks-under-the-surface">1. The Five Building Blocks Under the Surface</a></li><li><a href="#2-start-simple-the-decision-ladder">2. Start Simple: The Decision Ladder</a></li><li><a href="#3-one-real-workflow-every-building-block-together">3. One Real Workflow, Every Building Block Together</a></li><li><a href="#4-common-beginner-mix-ups-cleared-up">4. Common Beginner Mix-Ups (Cleared Up)</a></li><li><a href="#go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</a></li></ul></aside>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 — Hands-On Lab &amp; Real-World Knowledge Worker Blueprints — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html" class="active">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> <span>/</span>
+  <a href="./index.html">Plain-English Guides</a> <span>/</span>
+  <span>Guide 06</span>
+</div>
+
+<div class="article-layout">
+  <div class="article-main">
+    <article class="article-card">
+      <div class="card-meta">
+        <span class="step-num">Guide 06</span>
+        <span class="pill">~6 min read</span>
+      </div>
+      <h1 id="06-hands-on-lab-real-world-knowledge-worker-blueprints">06 — Hands-On Lab &amp; Real-World Knowledge Worker Blueprints</h1>
+<p><strong>Official sources:</strong></p>
+<ul><li><a href="https://codelabs.developers.google.com/getting-started-google-antigravity" target="_blank" rel="noopener">Google Codelab: Getting Started with Google Antigravity <span class="ext-arrow" aria-hidden="true">↗</span></a> <em>(platform walkthrough &amp; core mechanics)</em></li><li><a href="https://medium.com/google-cloud/using-google-antigravity-as-a-knowledge-worker-tool-rules-skills-workspace-and-automations-0a75c428120d" target="_blank" rel="noopener">Google Cloud Guide: Using Google Antigravity as a Knowledge Worker Tool <span class="ext-arrow" aria-hidden="true">↗</span></a> <em>(John O&#x27;Donnell — Knowledge Work blueprints &amp; grounding rules)</em></li></ul>
+<blockquote class="callout"><p><strong>Note:</strong> This guide adapts the hands-on walkthrough and real-world templates from both resources into a single jargon-free practice lab you can finish in <strong>25–30 minutes</strong>.</p></blockquote>
+<hr />
+<h2 id="part-1-25-minute-hands-on-lab-from-zero-to-working-morning-assistant">Part 1: 25-Minute Hands-On Lab (From Zero to Working Morning Assistant)</h2>
+<h3 id="minute-05-create-your-calm-command-desk">Minute 0–5: Create Your Calm Command Desk</h3>
+<ol><li>Open the desktop <strong>Antigravity App</strong>.</li><li>On a personal account, switch to <strong>Settings → General → Interface Layout → Knowledge Work</strong>.</li><li>Create a clean folder on your computer—for example, <code>command-desk/</code> or <code>my-ops/</code>. Add two subfolders inside it: <code>briefs/</code> and <code>sources/</code> (keep <code>sources/</code> read-only by habit).</li><li>In Antigravity, open the project menu → <strong>New Project → Add Folder</strong> → pick that folder → <strong>Create</strong>.</li></ol>
+<h3 id="minute-510-add-your-always-on-guardrails-geminimd">Minute 5–10: Add Your Always-On Guardrails (<code>GEMINI.md</code>)</h3>
+<p>Copy <a href="../starter-kit/index.html"><code>starter-kit/GEMINI.md.template</code></a> into the root of your new ops folder as <strong><code>GEMINI.md</code></strong>, and spend 3 minutes filling in:</p>
+<ul><li>Your writing voice (short, warm, direct, etc.)</li><li>Your VIP contacts or key client domains</li><li>How to separate personal emails from business inquiries</li><li>Keep the <strong>strict draft-only policy</strong> and <strong>no-fabrication / source-grounding rules</strong> intact</li></ul>
+<h3 id="minute-1015-connect-gmail-google-calendar">Minute 10–15: Connect Gmail &amp; Google Calendar</h3>
+<ol><li>Click <strong>Plugins</strong> in the left sidebar → <strong>Marketplace</strong>.</li><li>Add <strong>Gmail</strong> and <strong>Google Calendar</strong> (and <strong>Google Drive</strong> if you want document context too).</li><li>Complete browser OAuth sign-in when prompted. Check <strong>Plugins → Installed</strong> to confirm they show connected.</li></ol>
+<h3 id="minute-1522-run-your-first-triage-manually-save-as-a-skill">Minute 15–22: Run Your First Triage Manually → Save as a Skill</h3>
+<ol><li>Run this prompt in chat (using a small window first, like the last 24 hours):<br />```text<br />Look at my unread Gmail messages from the last 24 hours. Categorize them into:<ol><li>Urgent / VIP</li><li>Business Leads &amp; Inquiries</li><li>Action Needed (non-urgent)</li><li>Newsletters / FYI</li></ol></li></ol>
+<p>Produce a concise Daily Brief as an artifact with the sender, email subject, and recommended next step for each item. For Urgent/VIP and Business Leads, create a Gmail draft reply in my voice (never send anything). Cite every email subject clearly.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>2. Review the Artifact. Use **inline comments** to tweak anything you want tighter (e.g., *&quot;Shorten newsletter summaries to one bullet&quot;* or *&quot;Always flag invoices under Action Needed&quot;*). Send `Apply my comments`.
+3. Once you love the output, lock it in as a reusable Skill:</code></pre></div>
+<p>/learn Save this inbox triage workflow as a reusable skill named inbox-triage inside this workspace.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>   Review the proposed `SKILL.md` and approve it. *(Or copy our ready-made [`starter-kit/skills/inbox-triage/SKILL.md`](../starter-kit/skills/inbox-triage/SKILL.md).)*
+
+### Minute 22–30: Test-Drive an Automation
+1. In the same workspace, type:</code></pre></div>
+<p>/automation every weekday at 7:30am in my local timezone, run my inbox-triage skill for unread mail from the last 24 hours and save the Daily Brief in briefs/ plus pre-staged Gmail drafts (never send).</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>2. Walk through the quick Q&amp;A and **say YES to the test run** so Antigravity records the exact scoped permissions (read mail + create draft—not send).
+3. Open the **Automations** tab. Confirm your new job is listed under **Paused**, inspect the permissions, toggle it **On** when comfortable, and remember to keep **Prevent sleep** enabled for local runs.
+
+---
+
+## Part 2: Four Ready-to-Adapt Knowledge Worker Blueprints
+
+Adapted from the Google Cloud *Antigravity for Knowledge Workers* guide—each one avoids coding jargon and keeps humans firmly in the approval seat.
+
+### Blueprint 1: Morning Calendar + Gmail + Drive Prep Brief
+- **Problem:** Jumping into back-to-back calls without remembering last week&#x27;s emails or where the shared notes live.
+- **Inputs:** Today&#x27;s Google Calendar events + recent Gmail threads from attendees + related Google Drive docs.
+- **Output:** A one-page Artifact (or file in `briefs/YYYY-MM-DD-meeting-prep.md`) showing:
+  - Time, meeting title, and attendees
+  - Last touchpoint / open commitments (citing email subject or Doc title)
+  - 2–3 sharp questions or decisions needed today
+  - Missing details flagged as *&quot;Not specified in sources&quot;*
+- **Starter template:** [`starter-kit/skills/meeting-prep/SKILL.md`](../starter-kit/skills/meeting-prep/SKILL.md).
+
+### Blueprint 2: Inbox Triage to Gmail Drafts (Strict Draft-Only)
+- **Problem:** Morning inbox overload where high-value leads sit buried under receipts and newsletters.
+- **Inputs:** Unread Gmail messages (last 24 hours or since last run).
+- **Output:** Categorized Daily Brief + pre-staged **Gmail Drafts** waiting for human click-to-send.
+- **Guardrail:** Rule explicitly forbids sending, deleting, or archiving emails automatically.
+- **Starter template:** [`starter-kit/skills/inbox-triage/SKILL.md`](../starter-kit/skills/inbox-triage/SKILL.md).
+
+### Blueprint 3: Cross-Source Synthesis (Messy Folder → Clean Scorecard)
+- **Problem:** Vendor proposals, meeting notes, and PDFs scattered across your computer and Google Drive.
+- **Inputs:** Local files in `sources/` (treated as read-only) + shared Google Docs.
+- **Output:** A structured Markdown brief or CSV comparison table in `briefs/` citing the exact source file for every number, price, owner, and date.
+- **Rule to enforce:** *&quot;Never invent missing numbers. Write &#x27;Not specified in sources&#x27; and prefix interpretations with `[Inference]`.&quot;*
+
+### Blueprint 4: Safe Spreadsheet / Tracker Update Preview
+- **Problem:** Updating a shared Google Sheet tracker without accidentally overwriting good rows or formulas.
+- **Inputs:** New emails or meeting notes + the target Google Sheet link.
+- **Output:** A **diff preview table** in an Artifact first (*Row | Current Value | Proposed Value | Source Citation*). Only apply updates to the Sheet **after** you review and approve the preview table.
+
+---
+
+## Part 3: Three Grounding Rules Worth Putting in Every Business Workspace
+
+Borrowed straight from the Knowledge Worker playbook:
+1. **Ground every claim:** Cite local filenames, email subjects, or Google Doc titles for every metric, date, or decision. Prefix unverified interpretations with `[Inference]`.
+2. **Never fabricate gaps:** If pricing, owners, deadlines, or terms are missing from the sources, write *&quot;Not specified in sources&quot;* instead of guessing.
+3. **Protect raw sources:** Keep `sources/` and original templates read-only. Write drafts to Artifacts or `briefs/`, and keep outbound emails strictly in **Drafts**.
+
+---
+
+## Go Deeper: Official Docs &amp; Outside Resources
+
+- **[Google Codelab: Getting Started with Google Antigravity](https://codelabs.developers.google.com/getting-started-google-antigravity)** *(outside resource)* — Hands-on Google Codelab walking through setup, projects, MCP approvals, and your first Skill.
+- **[Google Cloud Guide: Using Google Antigravity as a Knowledge Worker Tool](https://medium.com/google-cloud/using-google-antigravity-as-a-knowledge-worker-tool-rules-skills-workspace-and-automations-0a75c428120d)** *(outside resource)* — John O&#x27;Donnell&#x27;s blueprints for Knowledge Work rules, skills, Google Workspace connectors, and automations.
+- **[Official Lab: Draft a Launch Brief from Messy Files](https://antigravity.google/docs/learn/draft-a-launch-brief/)** — Sample-folder practice exercise built for the Knowledge Work layout.
+- **[Official Lab: Build an Interactive Quarterly Review Hub](https://antigravity.google/docs/learn/build-interactive-quarterly-review/)** — Turn scattered Drive, Sheets, and Gmail items into a clickable review hub.
+- **[Commands &amp; Shortcuts Cheat Sheet](https://antigravity.google/docs/cheatsheet/)** — Quick reference card for slash commands, `@`-mentions, shortcuts, and customizations.
+- **[Plans, Quotas &amp; Availability](https://antigravity.google/docs/plans/)** — Compare what&#x27;s included across Free, Google AI Plus, Google AI Pro, and Google AI Ultra (including cloud automations).
+</code></pre></div>
+    </article>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="./05-automations-sidecars-permissions.html" class="prev"><span class="pager-label">← Previous</span><span class="pager-title">05 — Automations, Sidecars &amp; Unattended Permissions</span></a>
+      <div></div>
+    </nav>
+  </div>
+  <aside class="toc-panel" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#part-1-25-minute-hands-on-lab-from-zero-to-working-morning-assistant">Part 1: 25-Minute Hands-On Lab (From Zero to Working Morning Assistant)</a></li></ul></aside>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

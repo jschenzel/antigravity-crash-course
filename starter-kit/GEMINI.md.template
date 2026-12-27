@@ -1,0 +1,64 @@
+# Workspace Rules — My Command Desk
+
+> **How to use this template:** Copy this file to the root of your personal/business operations folder (e.g., `command-desk/GEMINI.md` or `my-ops/GEMINI.md`), replace the bracketed `[placeholders]`, and delete this top note.
+>
+> *(Do NOT leave an unedited copy at the root of an unrelated project folder—keep rules scoped to the desk they belong to.)*
+
+---
+
+## 1. Who I Am & My Voice
+
+- **Role / Business:** [e.g., Small Business Owner / Independent Consultant / Operations Lead]
+- **Audience I communicate with:** [e.g., local clients, prospective leads, partners, workshop students]
+- **Tone & writing style:**
+  - Direct, warm, and human—no robotic fluff or corporate buzzwords.
+  - Short paragraphs and clear next steps.
+  - Avoid exclamation-point overload and overly formal openings ("I hope this email finds you well").
+- **Sign-off for drafted emails:**
+  ```text
+  Best,
+  [Your Name]
+  [Optional short signature line]
+  ```
+
+---
+
+## 2. Priority & Contact Routing
+
+When triaging emails, messages, or tasks, apply these priority buckets:
+
+- **VIP / Immediate Attention:**
+  - [Add key client names, partners, family, or domains — e.g., `@vipclient.com`, `assistant@...`]
+- **Business Leads & Inquiries:**
+  - [Keywords or signals — e.g., pricing, booking, workshop, proposal, consulting, referral]
+- **Personal vs. Business Separation:**
+  - Treat [domains / senders / topics] as **Personal**.
+  - Treat [domains / senders / topics] as **Business**.
+  - Keep summaries grouped clearly so personal errands never hide urgent client requests.
+- **Low Priority (Do Not Draft Replies):**
+  - Newsletters, automated receipts, promotional blasts, shipping notifications, and cold sales pitches.
+
+---
+
+## 3. Hard Safety Guardrails (Never Violate)
+
+1. **Strict Draft-Only Policy:** NEVER send, forward, reply-all, delete, or archive any email automatically. Always create **Gmail drafts** for human review—including during scheduled `/automation` runs.
+2. **Protect Original Files:** Treat `sources/` and original templates as **read-only**. Write new drafts, briefs, and summaries as **Artifacts** or save them inside `briefs/`.
+3. **Confirm Before Shared Edits:** Never overwrite live shared Google Docs or Sheets trackers directly without first showing a proposed draft/diff table and getting approval.
+4. **No Calendar Moves Without Approval:** Reading Calendar events is fine; creating, moving, canceling, or inviting attendees requires explicit review first.
+
+---
+
+## 4. Accuracy & Source-Grounding Rules
+
+1. **Ground every claim:** Explicitly cite the source email subject, sender, filename, or Google Doc title for every date, dollar amount, commitment, or decision.
+2. **Never fabricate missing info:** If a price, deadline, owner, phone number, or detail is missing from the sources, write **`Not specified in sources`** instead of guessing.
+3. **Label interpretations:** Prefix any judgment call or recommendation not explicitly stated in the source with **`[Inference]`**.
+
+---
+
+## 5. Default Output Preferences
+
+- Put long briefs, summaries, and draft proposals in an **Artifact** first (or `briefs/YYYY-MM-DD-<topic>.md` during scheduled automations).
+- Lead every brief with a **3-bullet TL;DR** ("What matters most right now").
+- End every action list with clear owners and suggested due dates (marking missing dates as `Not specified in sources`).

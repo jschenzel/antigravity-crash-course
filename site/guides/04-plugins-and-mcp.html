@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 — Plugins &amp; MCP: Connecting Live Tools Safely — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html" class="active">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> <span>/</span>
+  <a href="./index.html">Plain-English Guides</a> <span>/</span>
+  <span>Guide 04</span>
+</div>
+
+<div class="article-layout">
+  <div class="article-main">
+    <article class="article-card">
+      <div class="card-meta">
+        <span class="step-num">Guide 04</span>
+        <span class="pill">~7 min read</span>
+      </div>
+      <h1 id="04-plugins-mcp-connecting-live-tools-safely">04 — Plugins &amp; MCP: Connecting Live Tools Safely</h1>
+<p><strong>Official sources:</strong> <a href="https://antigravity.google/docs/plugins/" target="_blank" rel="noopener">Plugins <span class="ext-arrow" aria-hidden="true">↗</span></a> · <a href="https://antigravity.google/docs/mcp/" target="_blank" rel="noopener">Model Context Protocol (MCP) <span class="ext-arrow" aria-hidden="true">↗</span></a> <strong>Core goal:</strong> Understand how Antigravity talks to Gmail, Calendar, Drive, and third-party apps without leaking control.</p>
+<hr />
+<h2 id="1-what-is-mcp-in-plain-english">1. What Is MCP in Plain English?</h2>
+<p><strong>Model Context Protocol (MCP)</strong> is a standard &quot;USB-C plug&quot; for AI assistants.</p>
+<p>Before MCP, connecting an AI to a new app required messy custom code for every tool. With MCP, apps publish a standardized connector (<strong>MCP server</strong>) that lists the exact actions the assistant can take—like <em>search emails</em>, <em>create a draft</em>, or <em>read calendar events</em>.</p>
+<p>MCP gives Antigravity three practical superpowers:</p>
+<ul><li><strong>Live context:</strong> No more downloading attachments or copy-pasting threads into chat.</li><li><strong>Real actions (with approval):</strong> Create Gmail drafts, add Calendar blocks, publish to Google Docs or Notion.</li><li><strong>Interactive panels (MCP Apps):</strong> Some connectors include clickable screens right inside the Antigravity App.</li></ul>
+<h3 id="behind-the-scenes-efficiency-lazy-loading">Behind-the-Scenes Efficiency: Lazy Loading</h3>
+<p>Even if you connect lots of tools, Antigravity keeps your chat fast and focused by <strong>lazy-loading</strong> MCP tool descriptions by default. Only a short list of tool names sits in memory until the assistant actually needs one—then it reads that specific tool&#x27;s instructions on demand.</p>
+<hr />
+<h2 id="2-how-plugins-make-mcp-effortless">2. How Plugins Make MCP Effortless</h2>
+<p>Instead of editing technical JSON files, most users install <strong>Plugins</strong> from the <strong>Marketplace</strong>. A single plugin can bundle:</p>
+<ul><li>Pre-configured <strong>MCP servers</strong> (the live app bridge)</li><li>Companion <strong>Skills</strong> (instructions telling Antigravity how to use the app well)</li><li><strong>Starter prompt chips</strong> (one-click example tasks)</li><li>Optional <strong>Rules</strong>, <strong>custom subagents</strong>, <strong>lifecycle hooks</strong>, or (for local plugins only) <strong>sidecars</strong></li></ul>
+<h3 id="installing-plugins-in-the-antigravity-app">Installing Plugins in the Antigravity App</h3>
+<ol><li>Open <strong>Plugins</strong> in the left sidebar (below <strong>Automations</strong>).</li><li>Browse the <strong>Marketplace</strong> tab (for example: <em>Google Workspace</em> plugins like <strong>Gmail</strong>, <strong>Google Calendar</strong>, <strong>Google Drive</strong>, <strong>Google Docs</strong>, <strong>Google Sheets</strong>, <strong>Google Slides</strong>; or partners like <strong>Notion</strong>, <strong>Canva</strong>, <strong>Figma</strong>, <strong>Dropbox</strong>, <strong>Docusign</strong>).</li><li>Click <strong><code>+</code></strong> to add a plugin—or open its card first to inspect its <strong>Starter Prompts</strong>, <strong>Skills</strong>, <strong>MCP</strong>, <strong>Agents</strong>, and <strong>Rules</strong> tabs.</li><li>Manage, enable, disable, or uninstall anytime under <strong>Plugins → Installed</strong>.</li></ol>
+<blockquote class="callout"><p><strong>Cross-surface sync:</strong> Plugins installed in the Antigravity App automatically stay synced and visible if you ever open the Antigravity CLI.</p></blockquote>
+<hr />
+<h2 id="3-sign-in-oauth-and-accounts">3. Sign-In, OAuth, and Accounts</h2>
+<p>Most Google Workspace and partner plugins use <strong>OAuth 2.0</strong>—the standard <em>&quot;Sign in with Google / Authorize app&quot;</em> browser window you already know. You never have to copy secret passwords into chat.</p>
+<ul><li><strong>First use sign-in:</strong> OAuth plugins install enabled and prompt you to sign in via your browser the first time a tool is called (or click <strong>Sign in required</strong> under <strong>Plugins → Installed</strong>).</li><li><strong>Multiple accounts:</strong> You can connect and switch between accounts (e.g., personal vs. business) via the plugin&#x27;s account settings.</li><li><strong>API keys (some third-party tools):</strong> If a plugin requires a key or token, Antigravity prompts for it in a setup dialog when you toggle the plugin on.</li></ul>
+<blockquote class="callout"><p><strong>Important Layout Note (Knowledge Work vs. Software Engineering):</strong> In the <strong>Knowledge Work</strong> layout, <strong>Plugins → Installed</strong> displays <strong>Plugins only</strong> and hides the standalone <strong>MCP Servers</strong> section (though already-configured servers keep running in the background). Official Marketplace plugins (like Gmail and Drive) always manage their sign-in inside <strong>Plugins → Installed</strong>, <em>not</em> in <code>mcp_config.json</code>. If you ever need to add a custom remote MCP server later, temporarily switch <strong>Settings → General → Interface Layout</strong> to <strong>Software Engineering</strong> (or use <code>/mcp</code> in the CLI).</p></blockquote>
+<hr />
+<h2 id="4-permissions-safe-tool-approval-habits">4. Permissions &amp; Safe Tool Approval Habits</h2>
+<p>Every MCP tool runs through Antigravity&#x27;s permission system:</p>
+<ul><li><strong>Default is Ask mode:</strong> Unconfigured actions pause for your approval before executing.</li><li><strong>On personal Google Accounts:</strong> Read-only Google Workspace lookups typically run smoothly, while write/change actions (creating a draft, editing a doc, deleting, sending) ask separately or obey your explicit rules.</li><li><strong>Scoped rules:</strong> Under the hood, permissions can target one exact tool (<code>mcp(server/tool)</code>) rather than granting blanket access to an entire app (<code>mcp(server/*)</code>).</li></ul>
+<h3 id="practical-safety-checklist-for-students-teams">Practical Safety Checklist for Students &amp; Teams</h3>
+<ol><li><strong>Only install plugins you actually need.</strong> Fewer connected apps = smaller surface area and cleaner context.</li><li><strong>Start with Read + Draft habits.</strong> For email, build a firm rule: <em>read messages and create Gmail drafts only; never send or delete</em>.</li><li><strong>Read the approval card before clicking Allow.</strong> Check <em>which</em> account, <em>which</em> file/recipient, and <em>whether</em> the action reads vs. writes.</li><li><strong>Check status if a connection stalls.</strong> Go to <strong>Plugins → Installed</strong> to reconnect an expired sign-in. If workplace IT policies block a Workspace plugin, export files as PDFs/CSVs and drop them into a local project folder instead.</li></ol>
+<hr />
+<h2 id="5-crash-course-what-you-can-actually-do-with-plugins-today">5. Crash Course: What You Can Actually Do With Plugins Today</h2>
+<p>If you want to feel the power of Plugins in your first afternoon, install just <strong>2–3 from the Marketplace</strong> and try one real prompt per app:</p>
+<div class="table-wrap"><table><thead><tr><th>Plugin</th><th>Everyday Life / Business Recipe</th><th>Safe Habit</th></tr></thead><tbody><tr><td><strong>Gmail</strong></td><td><em>&quot;Summarize unread emails from the last 24 hours by priority and stage draft replies for top items.&quot;</em></td><td>Draft-only rule—never auto-send</td></tr><tr><td><strong>Google Calendar</strong></td><td><em>&quot;Check my week for back-to-back overload, missing meeting links, and open 90-minute focus blocks.&quot;</em></td><td>Read-only first; approve any new holds</td></tr><tr><td><strong>Google Drive</strong></td><td><em>&quot;Search <code>@drive:</code> for everything related to [Client/Project] and summarize open decisions with links.&quot;</em></td><td>Cite every Drive doc title</td></tr><tr><td><strong>Google Docs</strong></td><td><em>&quot;Read this shared Doc plus its open comments, and draft a cleaner version in an Artifact or a new tab.&quot;</em></td><td>Don&#x27;t overwrite commented live text</td></tr><tr><td><strong>Google Sheets</strong></td><td><em>&quot;Inspect this tracker and show me a preview table of proposed updates before touching a single row.&quot;</em></td><td>Always review the diff preview</td></tr><tr><td><strong>Google Slides</strong></td><td><em>&quot;Outline a 6-slide client workshop deck from my notes before generating anything.&quot;</em></td><td>Approve structure first</td></tr><tr><td><strong>Notion</strong></td><td><em>&quot;Turn my local workshop outline Artifact into a clean team page inside Notion.&quot;</em></td><td>Great for client/student hubs</td></tr><tr><td><strong>Canva</strong></td><td><em>&quot;Review, resize, or check brand consistency across existing campaign assets.&quot;</em></td><td>Verify final visuals before publishing</td></tr><tr><td><strong>Dropbox / Docusign</strong></td><td><em>&quot;Locate recent files or check document status from one chat without tab-hopping.&quot;</em></td><td>Read-only lookup before any action</td></tr></tbody></table></div>
+<blockquote class="callout"><p><strong>Pro tip for learning fast:</strong> Open any card inside <strong>Plugins → Marketplace</strong> and read its <strong>Starter Prompts</strong> chips at the top—they show the exact sweet spot each plugin was built for.</p></blockquote>
+<hr />
+<h2 id="6-installing-custom-or-shared-plugins-for-later">6. Installing Custom or Shared Plugins (For Later)</h2>
+<p>When you&#x27;re ready to package your own course kit or business ops bundle:</p>
+<ul><li><strong>Project-only plugin:</strong> Put its folder in <code>.agents/plugins/</code> inside that workspace. <em>(Note: Local workspace plugins cannot run background sidecars.)</em></li><li><strong>Global plugin (all workspaces on your computer):</strong> Put its folder in <code>~/.gemini/config/plugins/</code>.</li><li>If a plugin declares background sidecar permissions or required setup inputs, Antigravity automatically holds it <strong>Disabled</strong> until you walk through the <strong>Review permissions</strong> dialog.</li></ul>
+<hr />
+<h2 id="go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</h2>
+<ul><li><strong><a href="https://antigravity.google/docs/plugins/" target="_blank" rel="noopener">Plugins Docs <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Everything a plugin bundles, managing plugins across App/Mobile/CLI/IDE, and local installation paths.</li><li><strong><a href="https://antigravity.google/docs/marketplace/" target="_blank" rel="noopener">Antigravity Marketplace <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Browse official Google Workspace, Build with Google, and partner plugins (Notion, Canva, Figma, Dropbox, Docusign, etc.).</li><li><strong><a href="https://antigravity.google/docs/mcp/" target="_blank" rel="noopener">Model Context Protocol (MCP) Docs <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — OAuth sign-in, permissions (<code>mcp(server/tool)</code>), lazy vs. eager tool loading, and custom server config.</li><li><strong><a href="https://antigravity.google/docs/mcp-apps/" target="_blank" rel="noopener">MCP Apps (Interactive Panels) <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — How connectors can render clickable visual panels right inside the Antigravity App.</li><li><strong><a href="https://antigravity.google/docs/build-plugins/" target="_blank" rel="noopener">Build Plugins <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Package your own Rules, Skills, and MCP tools into a shareable plugin for your team or students.</li><li><strong><a href="https://antigravity.google/docs/build-mcp-servers/" target="_blank" rel="noopener">Build MCP Servers <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Technical reference for creating custom local or remote MCP connectors.</li><li><strong><a href="https://antigravity.google/docs/build-with-google/" target="_blank" rel="noopener">Build with Google <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Curated Google ecosystem plugin bundles.</li><li><strong><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol Official Site <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> <em>(outside resource)</em> — The open industry standard behind MCP across AI tools.</li></ul>
+    </article>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="./03-the-5-building-blocks.html" class="prev"><span class="pager-label">← Previous</span><span class="pager-title">03 — The 5 Agentic Building Blocks (and When to Use Each)</span></a>
+      <a href="./05-automations-sidecars-permissions.html" class="next"><span class="pager-label">Next →</span><span class="pager-title">05 — Automations, Sidecars &amp; Unattended Permissions</span></a>
+    </nav>
+  </div>
+  <aside class="toc-panel" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#1-what-is-mcp-in-plain-english">1. What Is MCP in Plain English?</a></li><li><a href="#2-how-plugins-make-mcp-effortless">2. How Plugins Make MCP Effortless</a></li><li><a href="#3-sign-in-oauth-and-accounts">3. Sign-In, OAuth, and Accounts</a></li><li><a href="#4-permissions-safe-tool-approval-habits">4. Permissions &amp; Safe Tool Approval Habits</a></li><li><a href="#5-crash-course-what-you-can-actually-do-with-plugins-today">5. Crash Course: What You Can Actually Do With Plugins Today</a></li><li><a href="#6-installing-custom-or-shared-plugins-for-later">6. Installing Custom or Shared Plugins (For Later)</a></li><li><a href="#go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</a></li></ul></aside>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

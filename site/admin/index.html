@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &amp; Instructor Hub — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn active" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="admin-banner">
+  <div>
+    <h1>Admin &amp; Instructor Hub</h1>
+    <p>Backend tools, flipped-classroom lab runbooks, and optional integration settings—kept out of the main student menu.</p>
+  </div>
+  <span class="pill" style="background:#292524; color:#fafaf9; border:1px solid #44403c;">Local Static Build</span>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-val">6</div><div class="stat-label">Plain-English Guides</div></div>
+  <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">Starter Kit Templates</div></div>
+  <div class="stat-card"><div class="stat-val">46</div><div class="stat-label">Verified External Links</div></div>
+  <div class="stat-card"><div class="stat-val">14</div><div class="stat-label">Generated HTML Pages</div></div>
+</div>
+
+<div class="section-head">
+  <div>
+    <h2>Flipped-Classroom Instructor Suite</h2>
+    <p>Assign the 6 student guides before class, then run hands-on coaching using these print-ready facilitator docs.</p>
+  </div>
+</div>
+
+<div class="grid-3">
+  <a class="card" href="./course-blueprint.html"><div class="card-meta"><span class="step-num">Instructor</span><span class="pill">Print-Ready</span></div><h3>Course Blueprint</h3><p>Flipped-classroom overview, 4-week vs. 1-day schedules, 48-hour prep checklist, and printable analogy cheat sheet.</p><span class="card-foot">Open facilitator doc →</span></a><a class="card" href="./lab-1.html"><div class="card-meta"><span class="step-num">Instructor</span><span class="pill">Print-Ready</span></div><h3>Lab 1: Command Desk &amp; Rules</h3><p>Run-of-show, live demo script, Artifact inline-comment exercise, and GEMINI.md workshop coaching.</p><span class="card-foot">Open facilitator doc →</span></a><a class="card" href="./lab-2.html"><div class="card-meta"><span class="step-num">Instructor</span><span class="pill">Print-Ready</span></div><h3>Lab 2: Skills, Plugins &amp; Automations</h3><p>Gmail/Calendar connection walkthrough, manual triage → /learn SOP, and scoped /automation setup.</p><span class="card-foot">Open facilitator doc →</span></a>
+</div>
+
+<div class="section-head">
+  <div>
+    <h2>48-Hour Pre-Class Quick Checklist</h2>
+    <p>Send to participants two days before Lab 1.</p>
+  </div>
+</div>
+<div class="article-card" style="padding: 1.35rem 1.6rem;">
+  <ul style="margin:0;">
+    <li class="task-item"><span class="task-box">☐</span> Desktop Antigravity App installed &amp; signed in on laptop.</li>
+    <li class="task-item"><span class="task-box">☐</span> Personal accounts switched to <strong>Settings → General → Interface Layout → Knowledge Work</strong>.</li>
+    <li class="task-item"><span class="task-box">☐</span> Folder created: <code>my-command-desk/</code> with <code>sources/</code> and <code>briefs/</code> subfolders.</li>
+    <li class="task-item"><span class="task-box">☐</span> Pre-reading completed: Guides 01–03 (plus 04–06 before Lab 2).</li>
+    <li class="task-item"><span class="task-box">☐</span> Sample non-confidential PDFs/notes packed as fallback for IT-restricted work accounts.</li>
+  </ul>
+</div>
+
+<div class="section-head">
+  <div>
+    <h2>Backend Tools &amp; Site Maintenance</h2>
+    <p>Add a new Markdown file (e.g., <code>guides/07-your-topic.md</code>) and run one command to rebuild everything.</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-meta"><span class="pill pill-ok">Active</span><span class="pill">Zero Dependencies</span></div>
+    <h3>Static Site Generator</h3>
+    <p>Source folders: <code>guides/</code>, <code>course/</code>, <code>starter-kit/</code>. Last built: <code>2026-12-26 22:35</code>.</p>
+    <div class="code-wrap" style="margin-top:0.5rem;">
+      <div class="code-bar"><span class="code-lang">bash</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div>
+      <pre><code>python3 build_site.py
+python3 -m http.server 8000 -d site</code></pre>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-meta"><span class="pill">Disabled</span><span class="pill">Optional Stub</span></div>
+    <h3>AI / Local LLM Integration</h3>
+    <p>Standard Admin slot for future AI or local-LLM backends across your projects. Currently <strong>disabled</strong>—this site runs 100% statically with zero API keys, zero tracking, and zero runtime servers required.</p>
+    <div class="table-wrap" style="margin:0.5rem 0 0;">
+      <table>
+        <tbody>
+          <tr><th>Endpoint</th><td><code>Not configured</code></td></tr>
+          <tr><th>Mode</th><td><code>Static / Off</code></td></tr>
+          <tr><th>Student Data Stored</th><td><code>None</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

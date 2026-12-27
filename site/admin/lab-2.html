@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Lab 2: Skills, Plugins &amp; Automations — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn active" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="breadcrumb print-hide">
+  <a href="./index.html">Admin &amp; Instructor Hub</a> <span>/</span>
+  <span>Lab 2: Skills, Plugins &amp; Automations</span>
+</div>
+<div class="btn-row print-hide" style="margin-bottom: 1rem;">
+  <a class="btn btn-secondary" href="./index.html">← Back to Admin Hub</a>
+  <button type="button" class="btn btn-primary" data-print-page="1">Print / Save PDF</button>
+</div>
+<div class="article-layout">
+  <article class="article-card"><h1 id="session-2-sop-binders-live-apps-your-morning-automation">Session 2: SOP Binders, Live Apps &amp; Your Morning Automation</h1>
+<p><strong>Modules Covered:</strong> Module 3 (Plugins, MCP &amp; <code>SKILL.md</code> SOPs) + Module 4 (Unattended Permissions &amp; <code>/automation</code>) <strong>Total Duration:</strong> ~3 hours (or two 90-minute weeks) <strong>Prerequisite:</strong> Students finished Session 1 (<code>my-command-desk/</code> folder + <code>GEMINI.md</code>).</p>
+<hr />
+<h2 id="run-of-show-timeline">Run-of-Show Timeline</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Block</th><th>Type</th><th>Goal</th></tr></thead><tbody><tr><td><strong>0:00–0:15</strong></td><td>Quick Wins &amp; The 5 Building Blocks Review</td><td>Whiteboard recap</td><td>Lock in Rules vs. Skills vs. MCP vs. Plugins vs. Automations</td></tr><tr><td><strong>0:15–0:40</strong></td><td>Lab 3: Connecting Gmail, Calendar &amp; Drive Safely</td><td>Guided hands-on</td><td>Install official plugins, complete OAuth, verify status</td></tr><tr><td><strong>0:40–1:15</strong></td><td>Manual Inbox Triage → Refine Once</td><td>Guided hands-on</td><td>Run triage on last 24h, inspect Artifact + Gmail Drafts</td></tr><tr><td><strong>1:15–1:30</strong></td><td><strong>Break</strong></td><td>—</td><td>Check plugin connections &amp; help stragglers</td></tr><tr><td><strong>1:30–1:55</strong></td><td>Turning a Routine into a <code>SKILL.md</code> SOP (<code>/learn</code>)</td><td>Demo + hands-on</td><td>Save <code>inbox-triage</code> as a reusable Skill</td></tr><tr><td><strong>1:55–2:30</strong></td><td>Lab 4: <code>/automation</code> &amp; Scoped Permissions</td><td>Demo + hands-on</td><td>Build weekday Morning Brief, run test pass, inspect Paused job</td></tr><tr><td><strong>2:30–2:50</strong></td><td>Bonus Layer: Meeting Prep Skill + Future Ideas</td><td>Demo</td><td>Preview <code>meeting-prep</code> (Calendar + Gmail + Drive)</td></tr><tr><td><strong>2:50–3:00</strong></td><td>Graduation Checklist &amp; Q&amp;A</td><td>Wrap-up</td><td>Local vs. Cloud automations, Prevent Sleep reminder</td></tr></tbody></table></div>
+<hr />
+<h2 id="whiteboard-recap-000015">Whiteboard Recap (0:00–0:15)</h2>
+<p>Draw 5 columns across the board and fill them in with the class calling out the analogies:</p>
+<ol><li><strong>Rules (<code>GEMINI.md</code>)</strong> → Employee Handbook <em>(built in Session 1!)</em></li><li><strong>Skills (<code>SKILL.md</code>)</strong> → SOP Binders on the shelf</li><li><strong>MCP Servers</strong> → Live keycard to Gmail/Calendar/Drive</li><li><strong>Plugins</strong> → The shipping box that installs them in one click</li><li><strong><code>/schedule</code> vs. <code>/automation</code></strong> → Kitchen timer vs. Standing morning appointment</li></ol>
+<hr />
+<h2 id="lab-3-connect-gmail-calendar-safely-015040">Lab 3: Connect Gmail &amp; Calendar Safely (0:15–0:40)</h2>
+<p>Lead the room step-by-step:</p>
+<ol><li>Open <strong>Plugins</strong> in the left sidebar → <strong>Marketplace</strong>.</li><li>Click <strong><code>+</code></strong> to add <strong>Gmail</strong> and <strong>Google Calendar</strong> (optional: <strong>Google Drive</strong>).</li><li>Remind everyone: <em>&quot;Installing doesn&#x27;t give it permission to send anything. You&#x27;re going to see a standard Google sign-in window, and we always check approval cards before clicking Allow.&quot;</em></li><li>Complete OAuth sign-in on first prompt or via <strong>Plugins → Installed</strong>.</li><li><strong>Quick smoke check:</strong> Ask in chat:<br />```text<br />List my next 3 events on Google Calendar today (read-only). Don&#x27;t change anything.<br />```<br /><em>(Fallback for IT-blocked work accounts: use the sample email PDFs in <code>sources/</code> so they still complete the Skill and Automation labs!)</em></li></ol>
+<hr />
+<h2 id="guided-hands-on-manual-inbox-triage-first-040115">Guided Hands-On: Manual Inbox Triage First (0:40–1:15)</h2>
+<p><strong>Teaching principle:</strong> <em>Never automate a task you haven&#x27;t run manually once and liked.</em></p>
+<ol><li>Have everyone run this prompt inside <code>my-command-desk/</code>:<br />```text<br />Check my unread Gmail messages from the last 24 hours.<br />Group them into:<ol><li>Urgent / VIP</li><li>Business Leads &amp; Inquiries</li><li>Action Needed (non-urgent)</li><li>Newsletters / FYI</li></ol></li></ol>
+<p>Put a concise Daily Brief in an Artifact (sender, email subject, and suggested next step). For the top 1–2 Urgent/VIP or Business Lead emails only, create a Gmail draft reply in my voice. Remember my GEMINI.md rule: NEVER send or delete any email.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>2. **Walk the room** while students inspect:
+   - Did the Artifact cite real subjects?
+   - Open Gmail in their browser → look inside **Drafts** → confirm the reply is sitting safely waiting for human review (nothing sent!).
+3. Have each student tweak one thing using **inline comments** (e.g., *&quot;I don&#x27;t need summaries of receipts&quot;* or *&quot;Put newsletters in one single bullet list&quot;*).
+
+---
+
+## Turning It Into a Reusable SOP Binder (1:30–1:55)
+
+Now deliver the &quot;Aha!&quot; moment:
+1. Explain: *&quot;Notice we just typed a 10-line instruction. We never want to type that again.&quot;*
+2. Run:</code></pre></div>
+<p>/learn Turn our inbox triage workflow into a reusable skill named inbox-triage inside this workspace.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>3. Show students the proposed `SKILL.md` card in the Artifact panel before they approve it. Point out just **two things**:
+   - The short **description** at the top (*&quot;That&#x27;s the label on the binder spine—Antigravity reads only that line until you need it!&quot;*).
+   - The step-by-step checklist underneath.
+4. *(Optional shortcut)* Share [`../starter-kit/skills/inbox-triage/SKILL.md`](../starter-kit/skills/inbox-triage/SKILL.md) for anyone who wants a polished reference copy.
+5. **Test invoking it:** Open a **New Conversation** and simply type `/inbox-triage` (or *&quot;Run my inbox triage for today&quot;*).
+
+---
+
+## Lab 4: Your First Scoped `/automation` (1:55–2:30)
+
+### Crucial Safety Framing (Before Anyone Types `/automation`)
+Draw a locked door on the board and write:
+&gt; **&quot;Unattended runs BLOCK anything not pre-approved.&quot;**
+
+Explain why: *&quot;If you walk away and nobody is there to click Allow, Antigravity refuses to guess. That&#x27;s why we ALWAYS say YES to the guided test run during setup—it writes down the exact narrow permissions needed (like lobby + mailroom, NOT the safe).&quot;*
+
+### Step-by-Step Build
+1. Type in chat:</code></pre></div>
+<p>/automation every weekday at 7:30am in my local timezone, run my inbox-triage skill for unread mail from the last 24 hours, save the Daily Brief to briefs/, and stage Gmail drafts only (never send).</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy-target="next">Copy</button></div><pre><code>2. Walk through the Q&amp;A prompts (cadence → day/time/timezone → self-contained prompt).
+3. **Say YES to the guided test run** when Antigravity asks. Watch it record narrow, scoped grants.
+4. Open the **Automations** tab in the left sidebar:
+   - Point out that **new automations always start PAUSED**.
+   - Have each student inspect the recorded permissions and schedule (verify timezone!).
+   - Show the **Model** dropdown (Flash default; Flash Lite / Flash / Pro).
+   - Explain the **Prevent sleep** &amp; **Keep in menu bar** toggles (`Settings → General → Application`) for local runs—and mention that **cloud automations** (when the laptop is closed) require Google AI Pro, Ultra, or an eligible work plan on Antigravity Web.
+5. Let students choose whether to toggle it **On** now or click **Run Now** later from home.
+
+---
+
+## Bonus Demo: Layering Meeting Prep Next (2:30–2:50)
+
+Show how fast their desk grows once the foundation is in place. Open [`../starter-kit/skills/meeting-prep/SKILL.md`](../starter-kit/skills/meeting-prep/SKILL.md) and explain:
+- One more SOP binder cross-references **today&#x27;s Calendar** + **recent Gmail threads** + **Drive docs** → one-page prep brief before calls.
+- Remind them of the **Decision Ladder**: *Prompt → Rule → Skill → Plugin/MCP → Automation*.
+
+---
+
+## Graduation Checklist (2:50–3:00)
+
+Celebrate what every participant leaves with today:
+- [ ] A calm `my-command-desk/` workspace in Knowledge Work layout
+- [ ] A custom `GEMINI.md` handbook with voice, VIPs, grounding, and draft-only rules
+- [ ] Live Gmail/Calendar connections (or local fallback tested)
+- [ ] At least one reusable `SKILL.md` (`inbox-triage`)
+- [ ] A tested weekday Morning Brief `/automation` with scoped permissions
+- [ ] Confidence knowing what **not** to automate (keep humans clicking Send!)
+
+**Suggested Take-Home Links:** Share `guides/01-mental-models.md` through `guides/06-hands-on-lab-and-blueprints.md` for self-paced review.
+</code></pre></div></article>
+  <aside class="toc-panel" aria-label="On this page"><p class="toc-title">Run-of-Show</p><ul><li><a href="#run-of-show-timeline">Run-of-Show Timeline</a></li><li><a href="#whiteboard-recap-000015">Whiteboard Recap (0:00–0:15)</a></li><li><a href="#lab-3-connect-gmail-calendar-safely-015040">Lab 3: Connect Gmail &amp; Calendar Safely (0:15–0:40)</a></li><li><a href="#guided-hands-on-manual-inbox-triage-first-040115">Guided Hands-On: Manual Inbox Triage First (0:40–1:15)</a></li></ul></aside>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

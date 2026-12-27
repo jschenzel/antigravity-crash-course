@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 — Core Mental Models: From Chatting to Directing an Agent — Antigravity Crash Course</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Antigravity Crash Course</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../guides/index.html" class="active">Plain-English Guides</a>
+        <a href="../starter-kit/index.html">Starter Kit</a>
+        <a href="../resources/index.html">Official Resources</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../admin/index.html" class="admin-btn" title="Admin &amp; Instructor Hub">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    
+<div class="breadcrumb">
+  <a href="../index.html">Home</a> <span>/</span>
+  <a href="./index.html">Plain-English Guides</a> <span>/</span>
+  <span>Guide 01</span>
+</div>
+
+<div class="article-layout">
+  <div class="article-main">
+    <article class="article-card">
+      <div class="card-meta">
+        <span class="step-num">Guide 01</span>
+        <span class="pill">~7 min read</span>
+      </div>
+      <h1 id="01-core-mental-models-from-chatting-to-directing-an-agent">01 — Core Mental Models: From Chatting to Directing an Agent</h1>
+<p><strong>Official source:</strong> <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">Learn with Antigravity <span class="ext-arrow" aria-hidden="true">↗</span></a> (<code>how-agents-work</code>, <code>prompting</code>, <code>context-and-tokens</code>, <code>verification-and-guardrails</code>) <strong>Audience:</strong> Non-technical professionals, founders, operators, and course learners</p>
+<hr />
+<h2 id="1-the-big-shift-standard-chat-vs-the-agent-loop">1. The Big Shift: Standard Chat vs. The Agent Loop</h2>
+<p>A standard chat app is like <strong>texting a smart friend</strong>: you ask a question, it guesses an answer from memory in one reply, and you do all the copying, pasting, checking, and filing.</p>
+<p><strong>Google Antigravity</strong> runs an <strong>agent loop</strong>—more like <strong>working with a capable executive assistant</strong> who can open your folders, check your calendar, draft a document, spot a missing number, fix it, and hand you the finished draft to approve.</p>
+<p>Every task moves through five simple steps:</p>
+<ol><li><strong>Inspect context:</strong> Reads the relevant files, emails, notes, and your standing rules.</li><li><strong>Plan the next step:</strong> Decides what to check or draft first.</li><li><strong>Use a tool:</strong> Opens a file, searches Drive, reads a Gmail thread, or saves a draft.</li><li><strong>Check the result:</strong> Reads what actually came back (instead of guessing).</li><li><strong>Refine and hand off:</strong> Fixes gaps, repeats if needed, and summarizes what&#x27;s ready for your review.</li></ol>
+<blockquote class="callout"><p><strong>Plain-English Rule of Thumb:</strong> Don&#x27;t ask Antigravity <em>what to write</em> so you can paste it around. Give it the goal, point it to the real files, and let it assemble and verify the draft for you.</p></blockquote>
+<h3 id="picking-the-right-team-size-agent-patterns">Picking the Right &quot;Team Size&quot; (Agent Patterns)</h3>
+<p>Most everyday life and business work only needs <strong>one conversation</strong> (Single Agent). As a rule, start simple:</p>
+<ul><li><strong>Single Agent (default):</strong> Great for inbox triage, drafting a memo, organizing notes, or summarizing a meeting.</li><li><strong>Subagents:</strong> Built-in helpers Antigravity dispatches quietly in the background (for deep research or web browser tasks) so your main thread stays clean.</li><li><strong>Orchestrator</strong> <em>(paid plans)</em>: Pairs a careful planner model with a faster executor model inside one chat.</li><li><strong>Swarm (<code>/swarm</code>) / Boost (<code>/boost</code>) / Teamwork (<code>/teamwork</code>):</strong> Save these for big, multi-part projects—for example, auditing a whole folder of contracts, docs, and spreadsheets at once with a separate verifier checking everyone&#x27;s work.</li></ul>
+<hr />
+<h2 id="2-how-to-give-clear-instructions-without-becoming-a-prompt-engineer">2. How to Give Clear Instructions (Without Becoming a Prompt Engineer)</h2>
+<p>You don&#x27;t need magic phrasing. Strong instructions answer <strong>four plain questions</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>What It Tells the Assistant</th><th>Business Example</th></tr></thead><tbody><tr><td><strong>Goal</strong></td><td>The exact finished outcome</td><td>&quot;Create a one-page prep brief for my 2 PM client call.&quot;</td></tr><tr><td><strong>Scope &amp; Inputs</strong></td><td>Which real sources to read</td><td>&quot;Check today&#x27;s Calendar invite, recent Gmail threads with Sarah, and <code>clients/acme-notes.md</code>.&quot;</td></tr><tr><td><strong>Constraints</strong></td><td>Boundaries and style rules</td><td>&quot;Keep it under 1 page. Do not edit my original notes. Draft replies only—never send.&quot;</td></tr><tr><td><strong>Verification</strong></td><td>How to prove it&#x27;s accurate</td><td>&quot;Cite the email subject or filename for every date, price, or commitment. Flag anything missing as <em>Not specified</em>.&quot;</td></tr></tbody></table></div>
+<h3 id="vague-vs-concrete">Vague vs. Concrete</h3>
+<ul><li><strong>Vague:</strong> <em>&quot;Help me prep for my meetings today.&quot;</em> (Forces the AI to guess which meetings, what tone, and how much detail.)</li><li><strong>Concrete:</strong> <em>&quot;Review today&#x27;s Google Calendar events, match each with the last 2 weeks of Gmail threads from those attendees, and write a one-page prep brief as an artifact with open questions and source subjects.&quot;</em></li></ul>
+<h3 id="layer-your-instructions-stop-repeating-yourself">Layer Your Instructions (Stop Repeating Yourself)</h3>
+<p>Instead of re-typing your preferences every morning, put each instruction at the right layer:</p>
+<ul><li><strong>Global Rules</strong> (<code>~/.gemini/GEMINI.md</code> or <code>~/.gemini/config/GEMINI.md</code>): Personal habits that apply everywhere (your tone, formatting style, never send emails automatically).</li><li><strong>Project Rules</strong> (<code>GEMINI.md</code>, <code>AGENTS.md</code>, or <code>.agents/rules/*.md</code> in a folder): Rules for one area of your life or business (client VIP list, how to tag leads vs. personal mail).</li><li><strong>Skills</strong> (<code>SKILL.md</code>): Step-by-step SOP binders that stay tucked away until you need them (or call them with <code>/&lt;skill-name&gt;</code>).</li><li><strong>This Chat&#x27;s Prompt</strong>: Only what&#x27;s unique to <em>right now</em>.</li></ul>
+<blockquote class="callout"><p><strong>Shortcut:</strong> Whenever you correct Antigravity twice on the same preference, type <strong><code>/learn</code></strong>. It proposes saving that lesson as a reusable Rule or Skill so you never repeat yourself again.</p></blockquote>
+<hr />
+<h2 id="3-context-hygiene-treat-memory-like-a-clean-desk">3. Context Hygiene: Treat Memory Like a Clean Desk</h2>
+<p>Models read text in chunks called <strong>tokens</strong> (roughly 1 token ≈ ¾ of an English word). Every conversation shares one desk—the <strong>context window</strong>—holding your instructions, files read so far, email threads, and the conversation history.</p>
+<p>Even with a large desk, <strong>piling everything on it backfires</strong>:</p>
+<ul><li><strong>Diluted focus:</strong> Old tangents and unrelated files bury the lines that actually matter.</li><li><strong>Slower &amp; costlier turns:</strong> Bigger threads take longer and burn through your quota faster.</li><li><strong>Stale assumptions:</strong> Half-finished ideas from an hour ago can sneak into a new draft.</li></ul>
+<h3 id="how-to-keep-your-desk-clean">How to Keep Your Desk Clean</h3>
+<p>Antigravity already helps behind the scenes: external tool schemas (MCP) are <strong>lazy-loaded</strong> on demand, and always-on rules share a <strong>20,000-token budget</strong> (demoting oversized files to on-demand pointers automatically). Add these four habits:</p>
+<ol><li><strong>Reference, don&#x27;t paste:</strong> Use <strong><code>@</code></strong> to point to a file or folder path (or <strong><code>@drive:</code></strong> for Drive files) so Antigravity reads only what it needs.</li><li><strong>Use Quote for precision:</strong> Highlight one line or paragraph and click <strong>Quote</strong> (<code>Cmd+L</code> / <code>Ctrl+L</code>) instead of pasting a whole page back in.</li><li><strong>Use <code>/btw</code> for side quests:</strong> Need to check a quick date or number without derailing your main thread? Run <strong><code>/btw &lt;question&gt;</code></strong>—it answers in a read-only side tab and keeps your main chat spotless.</li><li><strong>Reset or summarize between phases:</strong><ul><li>Long thread turning fuzzy? Run <strong><code>/compact &lt;focus&gt;</code></strong> to boil earlier turns into a clean checkpoint.</li><li>Wrong turn? Click <strong>Revert</strong> (in the App) to undo a dead end.</li><li>Switching topics? Start a <strong>New Conversation</strong>.</li></ul></li></ol>
+<hr />
+<h2 id="4-verification-and-guardrails-trust-but-verify">4. Verification and Guardrails: Trust, But Verify</h2>
+<p>An AI assistant can write a very confident, well-formatted brief that still contains a wrong date or an outdated price. <strong>Verification isn&#x27;t a bonus step—it&#x27;s part of every workflow.</strong></p>
+<h3 id="three-habits-that-stop-hallucinations">Three Habits That Stop Hallucinations</h3>
+<ol><li><strong>Ground every claim in a primary source:</strong> Ask for citations (filename, email subject, Doc title, or date). If a detail isn&#x27;t in the sources, require the agent to write <em>&quot;Not specified in sources&quot;</em> instead of guessing.</li><li><strong>Separate drafts from originals:</strong> Always review long outputs in an <strong>Artifact</strong> (a side-panel document) or a new versioned file—never let an agent overwrite your raw source folder or live shared doc without review.</li><li><strong>Check numbers and edge cases yourself:</strong> For budgets, contracts, or outgoing client messages, skim the cited source directly before clicking send.</li></ol>
+<h3 id="built-in-safety-layers">Built-In Safety Layers</h3>
+<ul><li><strong>Permissions (<code>Deny &gt; Ask &gt; Allow</code>):</strong> You control what Antigravity can read, write, browse, or call in connected apps. Explicit <strong>Deny</strong> rules always beat <strong>Ask</strong> or <strong>Allow</strong>.</li><li><strong>Plan first with <code>/plan</code>:</strong> For big tasks, ask Antigravity to write a step-by-step plan and pause for your approval before touching anything.</li><li><strong>Clarify first with <code>/grill-me</code>:</strong> If your idea is still fuzzy, <code>/grill-me</code> interviews you one question at a time before drafting.</li></ul>
+<hr />
+<h2 id="quick-teaching-takeaway">Quick Teaching Takeaway</h2>
+<p>If a student remembers only one sentence from this guide, make it this:</p>
+<blockquote class="callout"><p><strong>&quot;Stop treating AI like a vending machine you talk to once. Treat it like an assistant sitting at a clean desk with your folder open, your playbook on the shelf, and a red pen waiting for your approval.&quot;</strong></p></blockquote>
+<hr />
+<h2 id="go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</h2>
+<ul><li><strong><a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">Learn with Antigravity <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Full hub for AI foundations, decision guides, and Knowledge Work walkthroughs.</li><li><strong><a href="https://antigravity.google/docs/learn/how-agents-work/" target="_blank" rel="noopener">How AI Agents Work <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Deeper look at the agent loop, tools, hooks, and staying in control.</li><li><strong><a href="https://antigravity.google/docs/learn/prompting/" target="_blank" rel="noopener">Prompting and Instructions <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Layering instructions, negative constraints, and fixing common prompt failure modes.</li><li><strong><a href="https://antigravity.google/docs/learn/context-and-tokens/" target="_blank" rel="noopener">Context Windows and Tokens <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Why stuffing chat backfires and how to keep long sessions sharp with <code>@</code>, Quote, <code>/btw</code>, and <code>/compact</code>.</li><li><strong><a href="https://antigravity.google/docs/learn/verification-and-guardrails/" target="_blank" rel="noopener">Verification and Guardrails <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — Catching hallucinations and layering permissions, sandboxing, and human review.</li><li><strong><a href="https://antigravity.google/docs/learn/choosing-an-agent-pattern/" target="_blank" rel="noopener">Choosing an Agent Pattern <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> — When one chat is enough vs. Orchestrator, subagents, <code>/swarm</code>, or <code>/run-workflow</code>.</li><li><strong><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener">Gemini API: Prompt Design Strategies <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> <em>(outside resource)</em> — Broader Google documentation on structuring clear prompts across Gemini models.</li><li><strong><a href="https://ai.google.dev/gemini-api/docs/tokens" target="_blank" rel="noopener">Gemini API: Understand and Count Tokens <span class="ext-arrow" aria-hidden="true">↗</span></a></strong> <em>(outside resource)</em> — Practical explanation of how text gets split into tokens behind the scenes.</li></ul>
+    </article>
+    <nav class="pager" aria-label="Lesson navigation">
+      <div></div>
+      <a href="./02-knowledge-work-setup.html" class="next"><span class="pager-label">Next →</span><span class="pager-title">02 — Setting Up the Knowledge Work Workspace</span></a>
+    </nav>
+  </div>
+  <aside class="toc-panel" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#1-the-big-shift-standard-chat-vs-the-agent-loop">1. The Big Shift: Standard Chat vs. The Agent Loop</a></li><li><a href="#2-how-to-give-clear-instructions-without-becoming-a-prompt-engineer">2. How to Give Clear Instructions (Without Becoming a Prompt Engineer)</a></li><li><a href="#3-context-hygiene-treat-memory-like-a-clean-desk">3. Context Hygiene: Treat Memory Like a Clean Desk</a></li><li><a href="#4-verification-and-guardrails-trust-but-verify">4. Verification and Guardrails: Trust, But Verify</a></li><li><a href="#quick-teaching-takeaway">Quick Teaching Takeaway</a></li><li><a href="#go-deeper-official-docs-outside-resources">Go Deeper: Official Docs &amp; Outside Resources</a></li></ul></aside>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Antigravity Crash Course</strong> — Plain-English guides for knowledge work, plugins, and automations.</p>
+      <p class="footer-links">
+        <a href="../guides/index.html">Guides</a> ·
+        <a href="../starter-kit/index.html">Starter Kit</a> ·
+        <a href="../resources/index.html">Official Resources</a> ·
+        <a href="https://antigravity.google/docs/learn/" target="_blank" rel="noopener">antigravity.google/docs ↗</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
